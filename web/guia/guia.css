@@ -93,9 +93,10 @@ header.site{position:sticky;top:0;z-index:50;
 .logo{width:40px;height:40px;border-radius:11px;background:#fff;display:grid;place-items:center;
   box-shadow:var(--shadow);flex:0 0 auto;padding:5px}
 .logo img{width:100%;height:100%;object-fit:contain;display:block}
-.brand{display:flex;flex-direction:column;line-height:1.08;min-width:0}
+.brand{display:flex;flex-direction:column;gap:3px;line-height:1.15;min-width:0}
+.brand b,.brand>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand b{font-size:.96rem;letter-spacing:.05em}
-.brand span{font-size:.68rem;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+.brand>span{font-size:.68rem;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
 .spark{color:var(--spark)}
 .grow{flex:1}
 .navlink{font-size:.86rem;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:9px;
@@ -307,6 +308,21 @@ footer.site{border-top:1px solid var(--line);margin-top:70px;padding:28px 0 60px
 .navpop a.here{color:var(--spark)}
 .navgrp{font-family:ui-monospace,Menlo,monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);padding:9px 11px 3px}
 @media(max-width:560px){.navpop{position:fixed;left:12px;right:12px;top:62px;min-width:0}}
+.navmenu{flex:0 0 auto}
+/* Celular: los links sueltos ya están en el menú Módulos; quedan marca, menú y tema */
+@media(max-width:600px){
+  .hbar{gap:10px;padding:10px 14px}
+  .hbar:has(.navmenu)>a.navlink{display:none}
+  .brand>span{letter-spacing:.1em}
+  .navmenu summary.navlink{padding:7px 8px}
+}
+@media(max-width:400px){
+  .hbar{gap:8px;padding:9px 12px}
+  .logo,.iconbtn{width:34px;height:34px}
+  .logo{padding:4px}
+  .brand b{font-size:.88rem;letter-spacing:.02em}
+  .navmenu summary.navlink{padding:7px 6px}
+}
 
 /* ---------- ÍNDICE LATERAL (scrollspy) ---------- */
 html{scroll-behavior:smooth}
