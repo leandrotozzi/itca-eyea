@@ -52,7 +52,7 @@ body{
 }
 .display{font-family:"Futura","Century Gothic","Trebuchet MS",system-ui,sans-serif; letter-spacing:.01em}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px 90px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 18px 90px}
 
 /* ---------- HEADER ---------- */
 header{position:sticky;top:0;z-index:40;
@@ -63,9 +63,22 @@ header{position:sticky;top:0;z-index:40;
 .logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;
   box-shadow:var(--shadow);flex:0 0 auto;padding:4px}
 .logo img{width:100%;height:100%;object-fit:contain;display:block}
-.brand{display:flex;flex-direction:column;line-height:1.05}
+.brand{display:flex;flex-direction:column;gap:3px;line-height:1.15;min-width:0}
+.brand b,.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand b{font-size:.98rem;letter-spacing:.06em}
 .brand span{font-size:.72rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.navlink{flex:0 0 auto;white-space:nowrap;color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:700;padding:7px 11px;border-radius:9px}
+.navlink:hover{color:var(--ink)}
+@media(max-width:420px){
+  .hbar{gap:10px;padding:10px 14px}
+  .brand b{font-size:.9rem;letter-spacing:.03em}
+  .brand span{font-size:.66rem;letter-spacing:.1em}
+  .navlink{padding:7px 6px}
+}
+@media(max-width:350px){
+  .navtxt{display:none}
+  .brand b{font-size:.86rem;letter-spacing:.02em}
+}
 .spark{color:var(--spark)}
 .grow{flex:1}
 .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
@@ -203,7 +216,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;background:var(--k
     <div class="logo"><img src="data:image/png;base64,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" alt="ITCA"></div>
     <div class="brand"><b class="display">ITCA <span class="spark">·</span> Electricidad</b><span>Test de práctica</span></div>
     <div class="grow"></div>
-    <a href="guia/index.html" title="Guía visual" style="color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:700;padding:7px 11px;border-radius:9px">📘 Guía</a>
+    <a class="navlink" href="guia/index.html" title="Guía visual" aria-label="Guía visual">📘<span class="navtxt"> Guía</span></a>
     <button class="iconbtn" id="themeBtn" title="Cambiar tema">◐</button>
   </div>
 </header>

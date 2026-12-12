@@ -52,7 +52,7 @@ body{
 }
 .display{font-family:"Futura","Century Gothic","Trebuchet MS",system-ui,sans-serif; letter-spacing:.01em}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px 90px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 18px 90px}
 
 /* ---------- HEADER ---------- */
 header{position:sticky;top:0;z-index:40;
@@ -63,9 +63,22 @@ header{position:sticky;top:0;z-index:40;
 .logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;
   box-shadow:var(--shadow);flex:0 0 auto;padding:4px}
 .logo img{width:100%;height:100%;object-fit:contain;display:block}
-.brand{display:flex;flex-direction:column;line-height:1.05}
+.brand{display:flex;flex-direction:column;gap:3px;line-height:1.15;min-width:0}
+.brand b,.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand b{font-size:.98rem;letter-spacing:.06em}
 .brand span{font-size:.72rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.navlink{flex:0 0 auto;white-space:nowrap;color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:700;padding:7px 11px;border-radius:9px}
+.navlink:hover{color:var(--ink)}
+@media(max-width:420px){
+  .hbar{gap:10px;padding:10px 14px}
+  .brand b{font-size:.9rem;letter-spacing:.03em}
+  .brand span{font-size:.66rem;letter-spacing:.1em}
+  .navlink{padding:7px 6px}
+}
+@media(max-width:350px){
+  .navtxt{display:none}
+  .brand b{font-size:.86rem;letter-spacing:.02em}
+}
 .spark{color:var(--spark)}
 .grow{flex:1}
 .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
@@ -203,7 +216,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;background:var(--k
     <div class="logo"><img src="__LOGO__" alt="ITCA"></div>
     <div class="brand"><b class="display">ITCA <span class="spark">·</span> Electricidad</b><span>Test de práctica</span></div>
     <div class="grow"></div>
-    <a href="guia/index.html" title="Guía visual" style="color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:700;padding:7px 11px;border-radius:9px">📘 Guía</a>
+    <a class="navlink" href="guia/index.html" title="Guía visual" aria-label="Guía visual">📘<span class="navtxt"> Guía</span></a>
     <button class="iconbtn" id="themeBtn" title="Cambiar tema">◐</button>
   </div>
 </header>
