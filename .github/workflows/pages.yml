@@ -33,6 +33,10 @@ jobs:
           cp -r web/guia web/test-electricidad.html _site/
           echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=guia/"><link rel="canonical" href="guia/"><a href="guia/">Guía Visual</a>' > _site/index.html
           touch _site/.nojekyll
+          # Versiona guia.css/guia.js por deploy: Pages los cachea 10 min y el celular seguía con el viejo
+          v="${GITHUB_SHA::8}"
+          sed -i "s/guia\.css\"/guia.css?v=$v\"/; s/guia\.js\"/guia.js?v=$v\"/" _site/guia/*.html
+          test "$(grep -l "guia.css?v=$v" _site/guia/*.html | wc -l)" -eq "$(ls _site/guia/*.html | wc -l)"
       # Pages en plan Free requiere repo público; en privado solo valida el build.
       # Con GitHub Pro: crear la variable de repo PAGES_ENABLED=true.
       - if: ${{ !github.event.repository.private || vars.PAGES_ENABLED == 'true' }}
