@@ -1,6 +1,6 @@
 # 📝 Examen — Electricidad Automotriz (ITCA)
 
-> 580 preguntas (opción múltiple y verdadero/falso), en dos partes más el examen final. **1ª parte (1–323):** electricidad básica, encendido, arranque, alternador, bobinas y un simulacro de examen. **2ª parte (324–511, desde el header "2ª PARTE"):** súper quiz de sensores de inyección, el repaso de inyección (ex `Examen-Inyeccion-Nafta.md`) y el súper quiz 2 sobre señales, ECU, sistemas Bosch, combustible, actuadores de ralentí, catalizador, EGR y DIS. **Examen final (512–581, desde el header "EXAMEN FINAL"):** las preguntas del examen final integrador (Socrative); falta la 70. Debajo de cada respuesta hay una breve explicación (💡).
+> 581 preguntas (opción múltiple y verdadero/falso), en dos partes más el examen final. **1ª parte (1–323):** electricidad básica, encendido, arranque, alternador, bobinas y un simulacro de examen. **2ª parte (324–511, desde el header "2ª PARTE"):** súper quiz de sensores de inyección, el repaso de inyección (ex `Examen-Inyeccion-Nafta.md`) y el súper quiz 2 sobre señales, ECU, sistemas Bosch, combustible, actuadores de ralentí, catalizador, EGR y DIS. **Examen final (512–581, desde el header "EXAMEN FINAL"):** las preguntas del examen final integrador (Socrative). Debajo de cada respuesta hay una breve explicación (💡).
 
 ---
 
@@ -6019,7 +6019,7 @@ b) Falso
 
 # 🟨 EXAMEN FINAL — Eyea final (Socrative)
 
-> Las preguntas del examen final integrador (Socrative, 70 preguntas de las dos partes de la materia), numeradas 512–581: la pregunta N del examen es la 511+N. Las respuestas son las que marcó el examen. Las preguntas 1, 2, 38 y 50 no tenían captura y se armaron las opciones; falta la 70 (sin captura).
+> Las preguntas del examen final integrador (Socrative, 70 preguntas de las dos partes de la materia), numeradas 512–581: la pregunta N del examen es la 511+N. Las respuestas son las que marcó el examen. Las preguntas 1, 2, 38 y 50 no tenían captura y se armaron las opciones.
 
 ## Bloque 49 — Examen final (Socrative) (512–581)
 
@@ -6816,5 +6816,17 @@ d) En el sistema de refrigeración
 **Respuesta: a) Antes del catalizador, en el flujo de gases de escape**
 
 > 💡 La sonda pre va antes del catalizador, en el flujo de gases de escape, cerca del múltiple.
+
+---
+
+**581. ¿Cuál es la función principal de la bobina de encendido?**
+a) Filtrar el combustible
+b) Lubricar los cilindros
+c) Regular la temperatura del motor
+d) Elevar el voltaje para generar la chispa en las bujías
+
+**Respuesta: d) Elevar el voltaje para generar la chispa en las bujías**
+
+> 💡 La bobina es un transformador elevador: transforma los 12 V del primario en miles de volts en el secundario para que salte la chispa.
 
 ---
