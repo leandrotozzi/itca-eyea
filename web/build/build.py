@@ -36,7 +36,7 @@ TEMPLATE = os.path.join(ROOT, "web", "build", "template.html")
 LOGO = os.path.join(ROOT, "web", "build", "logo.png")
 OUT = os.path.join(ROOT, "web", "test-electricidad.html")
 
-LETTERS = {"a": 0, "b": 1, "c": 2, "d": 3}
+LETTERS = {"a": 0, "b": 1, "c": 2, "d": 3, "e": 4}
 
 
 def parse_questions(md_path):
@@ -46,6 +46,9 @@ def parse_questions(md_path):
         s = raw.strip()
         if re.match(r"^#\s.*2ª PARTE", s):
             parte = 2
+            continue
+        if re.match(r"^#\s.*EXAMEN FINAL", s):
+            parte = 3
             continue
         mb = re.match(r"^##\s*Bloque\s*\d+\s*—\s*(.+?)\s*\(", s)
         if mb:
@@ -59,11 +62,11 @@ def parse_questions(md_path):
                  "pregunta": mq.group(2).strip(), "opciones": [], "correcta": None, "nota": ""}
             continue
         if q is not None:
-            mo = re.match(r"^([a-d])\)\s*(.+)$", s)
-            if mo and q["correcta"] is None and len(q["opciones"]) < 4:
+            mo = re.match(r"^([a-e])\)\s*(.+)$", s)
+            if mo and q["correcta"] is None and len(q["opciones"]) < 5:
                 q["opciones"].append(mo.group(2).strip())
                 continue
-            mr = re.match(r"^\*\*Respuesta:\s*([a-d])\)\s*(.*?)\*\*(.*)$", s)
+            mr = re.match(r"^\*\*Respuesta:\s*([a-e])\)\s*(.*?)\*\*(.*)$", s)
             if mr:
                 q["correcta"] = LETTERS[mr.group(1)]
                 m2 = re.search(r"—\s*(.+)$", mr.group(3) or "")
@@ -82,9 +85,9 @@ def parse_questions(md_path):
 def validate(qs):
     errs = []
     for q in qs:
-        if len(q["opciones"]) not in (2, 4):
+        if len(q["opciones"]) not in (2, 3, 4, 5):
             errs.append(f'Q{q["n"]}: {len(q["opciones"])} opciones '
-                        f'(deben ser 4 en opción múltiple, o 2 en verdadero/falso)')
+                        f'(deben ser de 3 a 5 en opción múltiple, o 2 en verdadero/falso)')
         if q["correcta"] is None or not (0 <= q["correcta"] < len(q["opciones"])):
             errs.append(f'Q{q["n"]}: correcta inválida')
         if not q["nota"]:

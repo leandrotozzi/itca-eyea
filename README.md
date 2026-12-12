@@ -32,14 +32,14 @@ La materia se divide en dos partes:
 ### 📝 Estudio para examen — [`estudio/`](estudio/)
 | Documento | Contenido |
 |---|---|
-| [Examen-Electricidad-Automotriz.md](estudio/Examen-Electricidad-Automotriz.md) | 511 preguntas de opción múltiple y V/F de **las dos partes** (1ª: 1–323; 2ª: 324–511, inyección completa) con respuestas y breve explicación de cada una. |
+| [Examen-Electricidad-Automotriz.md](estudio/Examen-Electricidad-Automotriz.md) | 580 preguntas de opción múltiple y V/F de **las dos partes** (1ª: 1–323; 2ª: 324–511, inyección completa) y del **examen final** (512–581, Socrative) con respuestas y breve explicación de cada una. |
 | [Estudio-Preguntas-Cortas.md](estudio/Estudio-Preguntas-Cortas.md) | 80 fichas de repaso rápido. |
 | [Preguntas-Bobinas-Encendido.md](estudio/Preguntas-Bobinas-Encendido.md) | 45 fichas sobre bobinas de encendido, módulos y prueba de banco. |
 
 ### 🖥️ Test interactivo — [`web/`](web/)
 | Archivo | Contenido |
 |---|---|
-| [web/test-electricidad.html](web/test-electricidad.html) | **Test multiple choice interactivo** (abrir con doble clic en el navegador). Diseño estilo tablero, tema claro/oscuro y logo ITCA. Se responde **una pregunta a la vez con el teclado (1–4)** y auto-avanza; el mouse sirve para elegir y para corregir (volver atrás con ← o los puntos). Elegí **10, 20, 40, 60, 80, 100 o todas** las preguntas, por tema o con el filtro especial **⚡ Solo valores de resistencia** (junta todas las preguntas de valores en Ω/kΩ de todos los temas). Al **Calificar** muestra el puntaje y un review filtrable a **"Solo incorrectas"** con la respuesta correcta y la explicación de cada una. Los temas están **agrupados por parte** (1ª Electricidad / 2ª Inyección), con la opción **▸ Toda la 1ª parte** o **▸ Toda la 2ª parte**. Lleva un **historial permanente de errores** (guardado en el navegador) con desglose por tema y un botón para **practicar solo las pendientes**. 511 preguntas (188 de inyección). |
+| [web/test-electricidad.html](web/test-electricidad.html) | **Test multiple choice interactivo** (abrir con doble clic en el navegador). Diseño estilo tablero, tema claro/oscuro y logo ITCA. Se responde **una pregunta a la vez con el teclado (1–5)** y auto-avanza; el mouse sirve para elegir y para corregir (volver atrás con ← o los puntos). Elegí **10, 20, 40, 60, 80, 100 o todas** las preguntas, por tema o con el filtro especial **⚡ Solo valores de resistencia** (junta todas las preguntas de valores en Ω/kΩ de todos los temas). Al **Calificar** muestra el puntaje y un review filtrable a **"Solo incorrectas"** con la respuesta correcta y la explicación de cada una. Los temas están **agrupados por parte** (1ª Electricidad / 2ª Inyección / Examen final), con la opción **▸ Toda la 1ª parte**, **▸ Toda la 2ª parte** o **▸ Todo el examen final**. Lleva un **historial permanente de errores** (guardado en el navegador) con desglose por tema y un botón para **practicar solo las pendientes**. 580 preguntas (188 de inyección y 69 del examen final). |
 
 ### 🎨 Guía Visual — [`web/guia/`](web/guia/)
 Resúmenes de la 1ª y 2ª parte en **HTML con diagramas en bloques (SVG) e interactivos**, misma identidad que el test, tema claro/oscuro, autocontenidos/offline. Abrir [`web/guia/index.html`](web/guia/index.html).

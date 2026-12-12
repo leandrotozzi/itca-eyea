@@ -1,6 +1,6 @@
 # 📝 Examen — Electricidad Automotriz (ITCA)
 
-> 511 preguntas (opción múltiple y verdadero/falso), en dos partes. **1ª parte (1–323):** electricidad básica, encendido, arranque, alternador, bobinas y un simulacro de examen. **2ª parte (324–511, desde el header "2ª PARTE"):** súper quiz de sensores de inyección, el repaso de inyección (ex `Examen-Inyeccion-Nafta.md`) y el súper quiz 2 sobre señales, ECU, sistemas Bosch, combustible, actuadores de ralentí, catalizador, EGR y DIS. Debajo de cada respuesta hay una breve explicación (💡).
+> 580 preguntas (opción múltiple y verdadero/falso), en dos partes más el examen final. **1ª parte (1–323):** electricidad básica, encendido, arranque, alternador, bobinas y un simulacro de examen. **2ª parte (324–511, desde el header "2ª PARTE"):** súper quiz de sensores de inyección, el repaso de inyección (ex `Examen-Inyeccion-Nafta.md`) y el súper quiz 2 sobre señales, ECU, sistemas Bosch, combustible, actuadores de ralentí, catalizador, EGR y DIS. **Examen final (512–581, desde el header "EXAMEN FINAL"):** las preguntas del examen final integrador (Socrative); falta la 70. Debajo de cada respuesta hay una breve explicación (💡).
 
 ---
 
@@ -4081,9 +4081,9 @@ d) Baja la frecuencia y la amplitud se mantiene en 5 V
 a) Porque genera más tensión al girar lento
 b) Porque no necesita ninguna alimentación de la ECU
 c) Porque usa una rueda con más dientes
-d) Porque su señal no depende de la velocidad
+d) Porque la amplitud de su señal no depende de la velocidad
 
-**Respuesta: d) Porque su señal no depende de la velocidad**
+**Respuesta: d) Porque la amplitud de su señal no depende de la velocidad**
 
 > 💡 El inductivo casi no genera tensión al girar lento. El Hall entrega 5 V aunque la rueda esté casi quieta.
 
@@ -6014,5 +6014,807 @@ b) Falso
 **Respuesta: a) Verdadero**
 
 > 💡 Verdadero: necesita pares de cilindros que lleguen juntos al PMS.
+
+---
+
+# 🟨 EXAMEN FINAL — Eyea final (Socrative)
+
+> Las preguntas del examen final integrador (Socrative, 70 preguntas de las dos partes de la materia), numeradas 512–581: la pregunta N del examen es la 511+N. Las respuestas son las que marcó el examen. Las preguntas 1, 2, 38 y 50 no tenían captura y se armaron las opciones; falta la 70 (sin captura).
+
+## Bloque 49 — Examen final (Socrative) (512–581)
+
+**512. ¿Cuál es la función de un relay?**
+a) Manejar corrientes altas usando una corriente baja de comando
+b) Rectificar la corriente alterna del alternador
+c) Aumentar la tensión de la batería
+d) Proteger el circuito cortándose como un fusible
+
+**Respuesta: a) Manejar corrientes altas usando una corriente baja de comando**
+
+> 💡 El relay es un interruptor comandado: con la poca corriente de la bobina (85-86) conmuta un contacto (30-87) que maneja la corriente alta del consumidor.
+
+---
+
+**513. ¿Cuál es el principio de funcionamiento de un relay?**
+a) Efecto Hall
+b) Electromagnetismo
+c) Efecto piezoeléctrico
+d) Termoelectricidad (termocupla)
+
+**Respuesta: b) Electromagnetismo**
+
+> 💡 La bobina, al recibir corriente, se vuelve un electroimán que atrae la armadura y cierra (o abre) el contacto.
+
+---
+
+**514. ¿Cuál es la función del regulador de voltaje en un alternador?**
+a) Variar la tensión en la bobina (rotor), variando el campo magnético.
+b) Rectificar la corriente alterna.
+c) Crear la tensión alterna en el rotor (bobina).
+
+**Respuesta: a) Variar la tensión en la bobina (rotor), variando el campo magnético.**
+
+> 💡 El regulador controla la corriente de excitación del rotor: más o menos campo magnético, más o menos tensión de salida.
+
+---
+
+**515. Los arranques con campos bobinados son circuitos:**
+a) En serie
+b) En paralelo
+
+**Respuesta: a) En serie**
+
+> 💡 En el arranque con campos bobinados, el inductor (carcasa) y el inducido van en serie: máximo par al arrancar.
+
+---
+
+**516. Los arranques con imanes permanentes tienen en el eje del inducido:**
+a) Más RPM (por eso tienen desmultiplicación)
+b) Menos RPM (por eso no tienen desmultiplicación)
+c) Igual RPM (por eso tiene eje rígido)
+
+**Respuesta: a) Más RPM (por eso tienen desmultiplicación)**
+
+> 💡 El de imanes permanentes gira más rápido y con menos par, por eso lleva una reducción (engranajes planetarios).
+
+---
+
+**517. ¿Cuál es la tensión de carga de la batería de un alternador?**
+a) 12 a 13,5 volts
+b) 14,5 a 16,5 volts
+c) 13,8 a 14,5 volts
+
+**Respuesta: c) 13,8 a 14,5 volts**
+
+> 💡 El alternador regulado carga entre 13,8 y 14,5 V: por encima de los 12,6 V de la batería en reposo.
+
+---
+
+**518. El sensor de efecto Hall se conecta mediante tres cables eléctricos. Uno de ellos corresponde a negativo, otro cable corresponde con la alimentación. El tercer cable corresponde con:**
+a) Señal alterna
+b) Señal salida digital
+c) Señal de salida analógica (tensión fija)
+
+**Respuesta: b) Señal salida digital**
+
+> 💡 El Hall conmuta su salida entre 0 V y la alimentación: entrega una señal cuadrada, digital.
+
+---
+
+**519. Para comprobar la presión del sistema de combustible en un motor de inyección electrónica multipunto debe realizarse con:**
+a) Voltímetro
+b) Compresómetro
+c) Manómetro
+d) Vacuómetro
+
+**Respuesta: c) Manómetro**
+
+> 💡 La presión de combustible se mide con un manómetro intercalado en la línea o en la válvula de prueba del riel.
+
+---
+
+**520. ¿Cómo se conecta un amperímetro?**
+a) En paralelo.
+b) En paralelo desconectando la batería.
+c) En serie con el circuito.
+
+**Respuesta: c) En serie con el circuito.**
+
+> 💡 El amperímetro se intercala en serie, para que toda la corriente del circuito pase por él.
+
+---
+
+**521. ¿Cómo se prueba la aislación en alternadores y arranques?**
+a) Con un voltímetro
+b) Con pinza amperimétrica
+c) Con lámpara en serie a 220 VCA
+d) Con probador de campos
+
+**Respuesta: c) Con lámpara en serie a 220 VCA**
+
+> 💡 La aislación entre bobinado y masa se prueba con la lámpara en serie a 220 V: si enciende, hay fuga a masa.
+
+---
+
+**522. La bobina de encendido posee:**
+a) Un bobinado primario de bajas vueltas y un secundario de muchas vueltas.
+b) Un bobinado primario de muchas vueltas y un secundario de menos vueltas.
+c) Ambos bobinados son iguales
+
+**Respuesta: a) Un bobinado primario de bajas vueltas y un secundario de muchas vueltas.**
+
+> 💡 El primario tiene pocas vueltas de alambre grueso; el secundario, miles de vueltas de alambre fino, para elevar la tensión.
+
+---
+
+**523. ¿Qué mide la sonda lambda?**
+a) Cantidad de oxígeno en los gases de escape
+b) Cantidad de aire en los gases de escape
+c) Cantidad de nitrógeno en los gases de escape
+d) Temperatura de los gases de escape
+
+**Respuesta: a) Cantidad de oxígeno en los gases de escape**
+
+> 💡 La sonda lambda compara el oxígeno de los gases de escape con el del aire exterior.
+
+---
+
+**524. La ECU en base a la señal del sensor de temperatura de motor a -20°C cumple la función de:**
+a) Detener la marcha del motor
+b) Cortar la inyección de combustible
+c) Mantener la marcha del motor cebado y algo acelerado
+
+**Respuesta: c) Mantener la marcha del motor cebado y algo acelerado**
+
+> 💡 Con el motor frío la ECU enriquece la mezcla y sube el ralentí (motor "cebado" y algo acelerado), como un cebador automático.
+
+---
+
+**525. ¿Qué mejoras me da el encendido electrónico?**
+a) Menor corriente en la bobina del primario.
+b) Mayor corriente circulante por el primario de la bobina y mayor campo magnético en el bobinado primario.
+c) Menor rapidez de corte del campo magnético.
+
+**Respuesta: b) Mayor corriente circulante por el primario de la bobina y mayor campo magnético en el bobinado primario.**
+
+> 💡 Al no depender del platino, el primario puede manejar más corriente: campo más fuerte y mejor chispa.
+
+---
+
+**526. ¿Qué controles fundamentales se pueden hacer en inductores e inducidos de alternadores y arranques?**
+a) Medición de resistencia del bobinado y puente de diodos
+b) Medición de continuidad y resistencia de la carcaza
+c) Medición de resistencia del bobinado y aislación a masa del mismo
+
+**Respuesta: c) Medición de resistencia del bobinado y aislación a masa del mismo**
+
+> 💡 En inductores e inducidos se mide la resistencia del bobinado (cortes o espiras en corto) y la aislación a masa.
+
+---
+
+**527. Si una resistencia mide 15 kΩ su valor es de:**
+a) 150.000 Ohmios
+b) 150 Ohmios
+c) 15.000 Ohmios
+d) 15 Ohmios
+
+**Respuesta: c) 15.000 Ohmios**
+
+> 💡 k = mil: 15 kΩ = 15 × 1.000 = 15.000 Ω.
+
+---
+
+**528. Según la Ley de Ohm, en un circuito donde la tensión se mantenga constante, ¿Qué sucederá al aumentar la resistencia?**
+a) La corriente disminuirá
+b) La corriente aumentará
+c) La corriente se mantendrá constante
+
+**Respuesta: a) La corriente disminuirá**
+
+> 💡 I = V / R: con tensión fija, si la resistencia sube la corriente baja.
+
+---
+
+**529. ¿Qué es la mezcla estequiométrica en un sistema de inyección de nafta?**
+a) Es el punto óptimo/exacto de combustión, es decir 14,7 g de nafta y 1 g de aire
+b) Es el punto óptimo/exacto de combustión, es decir 14,7 g de aire y 1 g de nafta
+c) Es el punto óptimo/exacto de combustión, es decir 13,9 g de nafta y 1 g de aire
+
+**Respuesta: b) Es el punto óptimo/exacto de combustión, es decir 14,7 g de aire y 1 g de nafta**
+
+> 💡 Relación estequiométrica de la nafta: 14,7 partes de aire por 1 de combustible, en masa (λ = 1).
+
+---
+
+**530. ¿Cuál es el significado de NTC en un sensor ECT?**
+a) Termistor de coeficiente negativo, cuando sube la temperatura, la resistencia disminuye
+b) Termistor de coeficiente positivo, cuando sube la temperatura, la resistencia disminuye
+c) Termistor de coeficiente negativo, cuando sube la temperatura, la resistencia sube
+d) Termistor de coeficiente positivo, cuando sube la temperatura, la resistencia sube
+
+**Respuesta: a) Termistor de coeficiente negativo, cuando sube la temperatura, la resistencia disminuye**
+
+> 💡 NTC = coeficiente de temperatura negativo: al subir la temperatura, la resistencia baja.
+
+---
+
+**531. Una de las causas por las que un sensor MAP puede entregar una información errónea es por:**
+a) Temperatura de motor elevada
+b) Chupada de aire en la admisión
+c) Temperatura de motor baja
+
+**Respuesta: b) Chupada de aire en la admisión**
+
+> 💡 Una entrada de aire falsa cambia el vacío del múltiple y el MAP informa una carga que no es real.
+
+---
+
+**532. El sensor CKP indica a la ECU**
+a) El cruce de leva
+b) La posición relativa del cigüeñal y la velocidad de giro del motor
+c) El momento exacto para hacer funcionar la válvula canister
+
+**Respuesta: b) La posición relativa del cigüeñal y la velocidad de giro del motor**
+
+> 💡 El CKP le da a la ECU la posición del cigüeñal (PMS, por el diente faltante) y las RPM.
+
+---
+
+**533. ¿Cómo se diferencia a simple vista un sensor de velocidad inductivo de uno de efecto hall?**
+a) El sensor inductivo posee 3 pines, alimentación positiva, alimentación negativa y señal
+b) El sensor hall posee 3 pines, alimentación positiva, alimentación negativa y señal
+c) El sensor inductivo posee 4 pines, alimentación positiva, alimentación negativa y dos de terminales alterna
+
+**Respuesta: b) El sensor hall posee 3 pines, alimentación positiva, alimentación negativa y señal**
+
+> 💡 El Hall lleva 3 pines (alimentación, masa y señal); el inductivo, 2 (genera su propia tensión alterna).
+
+---
+
+**534. Una lectura de voltaje en la señal de sonda Lambda es de 0,8 volts, indica una mezcla aire/combustible...**
+a) Pobre
+b) Rica
+c) Estequiométrica
+
+**Respuesta: b) Rica**
+
+> 💡 Por encima de ≈0,45 V la sonda indica mezcla rica (falta oxígeno en el escape).
+
+---
+
+**535. Una lectura de voltaje en la señal de sonda Lambda es de 0,4 volts, indica una mezcla aire/combustible...**
+a) Pobre
+b) Rica
+c) Estequiométrica
+
+**Respuesta: c) Estequiométrica**
+
+> 💡 Respuesta según el examen: alrededor de 0,4–0,5 V la sonda está en la zona de cambio (λ ≈ 1). Ojo: valores claramente por debajo de 0,45 V indican mezcla pobre.
+
+---
+
+**536. Una lectura de voltaje en la señal de sonda Lambda es de 0,2 volts, indica una mezcla aire/combustible...**
+a) Pobre
+b) Rica
+c) Estequiométrica
+
+**Respuesta: a) Pobre**
+
+> 💡 Tensión baja de la sonda (≈0,1–0,3 V) = sobra oxígeno en el escape = mezcla pobre.
+
+---
+
+**537. En un circuito eléctrico el voltímetro se conecta en:**
+a) Paralelo
+b) Serie
+c) Cualquiera de las dos formas
+
+**Respuesta: a) Paralelo**
+
+> 💡 El voltímetro se conecta en paralelo con el componente, para medir la diferencia de potencial entre sus extremos.
+
+---
+
+**538. Según la ley de ohm, ¿Cómo se calcula el voltaje?**
+a) Voltaje = resistencia / intensidad
+b) Voltaje = intensidad × resistencia
+c) Voltaje = intensidad / resistencia
+
+**Respuesta: b) Voltaje = intensidad × resistencia**
+
+> 💡 Ley de Ohm: V = I × R.
+
+---
+
+**539. Según la ley de ohm, ¿Cómo se calcula la intensidad?**
+a) Intensidad = voltaje / resistencia
+b) Intensidad = voltaje × resistencia
+c) Intensidad = resistencia / voltaje
+
+**Respuesta: a) Intensidad = voltaje / resistencia**
+
+> 💡 Ley de Ohm: I = V / R.
+
+---
+
+**540. Según la ley de ohm, ¿Cómo se calcula la resistencia?**
+a) Resistencia = voltaje × intensidad
+b) Resistencia = intensidad / voltaje
+c) Resistencia = voltaje / intensidad
+
+**Respuesta: c) Resistencia = voltaje / intensidad**
+
+> 💡 Ley de Ohm: R = V / I.
+
+---
+
+**541. Tengo dos baterías de 12 V y necesito un voltaje 24 V, ¿Cómo las conecto?**
+a) En serie
+b) En paralelo
+
+**Respuesta: a) En serie**
+
+> 💡 En serie las tensiones se suman: 12 V + 12 V = 24 V. En paralelo se suma la capacidad y la tensión queda en 12 V.
+
+---
+
+**542. En una batería ¿cómo se diferencia el borne positivo del negativo?**
+a) El borne positivo siempre está del lado del motor
+b) El borne negativo posee un diámetro mayor al positivo
+c) El borne positivo posee un diámetro mayor al negativo
+
+**Respuesta: c) El borne positivo posee un diámetro mayor al negativo**
+
+> 💡 El borne positivo es de mayor diámetro que el negativo, para no invertir la conexión.
+
+---
+
+**543. Tengo cinco lámparas idénticas y quiero que todas iluminen con la misma intensidad lumínica, ¿cómo las conecto?**
+a) En serie
+b) En paralelo
+
+**Respuesta: b) En paralelo**
+
+> 💡 En paralelo cada lámpara recibe la tensión completa y todas iluminan igual; en serie se reparten la tensión.
+
+---
+
+**544. En un motor de arranque puedo encontrar los siguientes componentes:**
+a) Impulsor, plaqueta rectificadora, solenoide, regulador.
+b) Volante, electroimán, bobina de retención, Bendix.
+c) Escobillas, solenoide, horquilla, impulsor.
+
+**Respuesta: c) Escobillas, solenoide, horquilla, impulsor.**
+
+> 💡 El motor de arranque tiene escobillas, solenoide (automático), horquilla e impulsor (Bendix). Plaqueta rectificadora y regulador son del alternador.
+
+---
+
+**545. El sensor TPS es el:**
+a) sensor de temperatura de refrigerante
+b) sensor de posición de mariposa
+c) sensor de temperatura de aire
+d) sensor de presión de múltiple
+
+**Respuesta: b) sensor de posición de mariposa**
+
+> 💡 TPS = Throttle Position Sensor: sensor de posición de la mariposa.
+
+---
+
+**546. El sensor IAT es el:**
+a) sensor de temperatura de refrigerante
+b) sensor de posición de mariposa
+c) sensor de temperatura de aire
+d) sensor de presión de múltiple
+
+**Respuesta: c) sensor de temperatura de aire**
+
+> 💡 IAT = Intake Air Temperature: sensor de temperatura del aire de admisión.
+
+---
+
+**547. El sensor ECT es el:**
+a) sensor de temperatura de refrigerante
+b) sensor de posición de mariposa
+c) sensor de temperatura de aire
+d) sensor de presión de múltiple
+
+**Respuesta: a) sensor de temperatura de refrigerante**
+
+> 💡 ECT = Engine Coolant Temperature: sensor de temperatura del refrigerante.
+
+---
+
+**548. El sensor MAP es el:**
+a) sensor de temperatura de refrigerante
+b) sensor de posición de mariposa
+c) sensor de temperatura de aire
+d) sensor de presión del múltiple de admisión
+
+**Respuesta: d) sensor de presión del múltiple de admisión**
+
+> 💡 MAP = Manifold Absolute Pressure: sensor de presión absoluta del múltiple de admisión.
+
+---
+
+**549. ¿Cómo se mide la resistencia del bobinado primario de una bobina de un encendido electrónico?**
+a) Puntas entre los terminales 4 y 15
+b) Puntas entre los terminales 1 y 4
+c) Puntas entre los terminales 15 y 1
+d) Puntas entre los terminales 4 y carcaza
+
+**Respuesta: c) Puntas entre los terminales 15 y 1**
+
+> 💡 El primario va del positivo (15) al negativo que corta el módulo (1): mide pocos Ω. El secundario se mide entre la salida de alta (4) y el 1.
+
+---
+
+**550. Cómo se mide la resistencia del bobinado secundario de una bobina de un encendido electrónico?**
+a) Puntas entre los terminales 4 y 15
+b) Puntas entre los terminales 1 y 4
+c) Puntas entre los terminales 15 y 1
+d) Puntas entre los terminales 4 y carcaza
+
+**Respuesta: b) Puntas entre los terminales 1 y 4**
+
+> 💡 El secundario va de la salida de alta (4) al borne 1; el primario se mide entre 15 y 1.
+
+---
+
+**551. En una bobina de encendido electrónico sabemos que tiene dos bobinas, una primaria y otra secundaria: ¿cuál de las dos tiene más resistencia?**
+a) Primaria
+b) Secundaria
+c) Las dos tienen la misma resistencia
+
+**Respuesta: b) Secundaria**
+
+> 💡 El secundario tiene miles de vueltas de alambre fino: miles de Ω, contra pocos Ω del primario.
+
+---
+
+**552. Existen varios tipos de relay, marque la que no corresponda**
+a) Normalmente cerrado
+b) Normalmente abierto
+c) Conversor
+d) Inversor
+
+**Respuesta: c) Conversor**
+
+> 💡 Los relays son normalmente abiertos, normalmente cerrados o inversores (conmutados); "conversor" no es un tipo de relay.
+
+---
+
+**553. Los relay tienen varios terminales de conexión marcados con números, marque la que NO corresponde**
+a) 30, 87, 85, 86
+b) 30, 87, 31, 86
+c) 30, 87, 85, 86, 87a
+
+**Respuesta: b) 30, 87, 31, 86**
+
+> 💡 El 31 es masa del sistema eléctrico, no un borne del relay: un relay usa 30, 85, 86, 87 y 87a.
+
+---
+
+**554. Un sensor inductivo genera:**
+a) Señal digital
+b) Corriente alterna
+c) Corriente continua
+d) Señal cuadrada
+
+**Respuesta: b) Corriente alterna**
+
+> 💡 El inductivo (bobina e imán) genera por sí mismo una tensión alterna, que crece con las RPM.
+
+---
+
+**555. Los elementos que componen un encendido integral con bobinas tipo lápiz son, marque la que NO corresponde**
+a) Batería
+b) Bobinas tipo lápiz
+c) ECU
+d) Cables de Bujías
+
+**Respuesta: d) Cables de Bujías**
+
+> 💡 En el encendido integral cada bobina va sobre su bujía: no hay cables de bujía.
+
+---
+
+**556. Si en un distribuidor noto que hay chispa en el platino, ¿qué debo hacer?**
+a) Nada, es normal que pase eso
+b) Cambiar platino
+c) Cambiar condensador
+d) Cambiar platino y condensador
+
+**Respuesta: d) Cambiar platino y condensador**
+
+> 💡 Chispa en el platino = condensador agotado, y el platino ya queda quemado: se cambian los dos.
+
+---
+
+**557. Si conecto un voltímetro en el borne positivo de la batería y en el positivo del motor de arranque, ¿a qué valor tendría que tender a marcar el voltímetro?**
+a) 12 V
+b) 0 V
+c) 5 V
+d) 11 V
+e) 13,5 V
+
+**Respuesta: b) 0 V**
+
+> 💡 Es una prueba de caída de tensión en el cable de potencia: si el cable está bien, la diferencia debe tender a 0 V (se acepta hasta ≈0,5 V al arrancar).
+
+---
+
+**558. En un circuito eléctrico cerrado, si quiero comprobar el estado de un cable con un multímetro, ¿en qué unidad lo tengo que configurar para que dé una idea más certera del mismo?**
+a) Resistencia
+b) Continuidad
+c) Voltaje
+d) Amperaje
+
+**Respuesta: c) Voltaje**
+
+> 💡 Con el circuito cerrado y funcionando se mide la caída de tensión: muestra el estado real del cable bajo carga.
+
+---
+
+**559. Marque la afirmación correcta.**
+a) La tensión es el voltaje, la corriente es el amperaje
+b) La tensión es el amperaje, la corriente es el voltaje
+
+**Respuesta: a) La tensión es el voltaje, la corriente es el amperaje**
+
+> 💡 Tensión = voltaje (V); corriente = amperaje (A).
+
+---
+
+**560. Quiero comprobar el estado de un sensor de temperatura de aire, ¿cómo lo hago?**
+a) Lo conecto al banco probador de sensor de temperatura de aire
+b) Con un voltímetro
+c) Con un ohmiómetro
+d) Con un osciloscopio
+
+**Respuesta: c) Con un ohmiómetro**
+
+> 💡 El sensor de temperatura es un termistor: se mide su resistencia con el ohmiómetro y se compara con la tabla a cada temperatura.
+
+---
+
+**561. ¿Cómo está formado un sensor TPS (posición de la mariposa)?**
+a) Por un termistor NTC
+b) Por una bobina y un imán permanente
+c) Por un potenciómetro (resistencia variable con un cursor) movido por el eje de la mariposa
+d) Por un cristal piezoeléctrico
+
+**Respuesta: c) Por un potenciómetro (resistencia variable con un cursor) movido por el eje de la mariposa**
+
+> 💡 El TPS es un potenciómetro: una pista resistiva con un cursor que se mueve con la mariposa y entrega de ≈0,5 a 4,5 V.
+
+---
+
+**562. ¿Qué tipo de mantenimiento puede requerir un sensor MAF?**
+a) Cambio de bujías
+b) Ajuste de frenos
+c) Limpieza regular para evitar acumulación de suciedad
+d) Reemplazo de aceite cada 1000 km
+
+**Respuesta: c) Limpieza regular para evitar acumulación de suciedad**
+
+> 💡 El hilo o la película caliente del MAF se ensucia: se limpia con limpiador específico, sin tocar el elemento.
+
+---
+
+**563. ¿Cuál es la función principal de un sensor MAF en un automóvil?**
+a) Medir el nivel de combustible
+b) Medir la presión de los neumáticos
+c) Medir la temperatura del motor
+d) Medir la cantidad de aire que entra al motor
+
+**Respuesta: d) Medir la cantidad de aire que entra al motor**
+
+> 💡 MAF = Mass Air Flow: mide la masa de aire que entra al motor.
+
+---
+
+**564. ¿Qué sucede si el sensor de oxígeno falla en un sistema de inyección electrónica?**
+a) Mejora la aceleración
+b) Aumento en el consumo de combustible
+c) Reduce la temperatura del motor
+d) Aumenta la vida útil del motor
+
+**Respuesta: b) Aumento en el consumo de combustible**
+
+> 💡 Sin la información de la sonda, la ECU no corrige la mezcla en lazo cerrado: suele enriquecer y sube el consumo.
+
+---
+
+**565. ¿Cuál es una ventaja de la inyección electrónica sobre el carburador?**
+a) Mayor complejidad mecánica
+b) Menor potencia del motor
+c) Mayor consumo de combustible
+d) Mejor control de emisiones
+
+**Respuesta: d) Mejor control de emisiones**
+
+> 💡 La inyección dosifica con precisión y, junto a la sonda y el catalizador, controla mucho mejor las emisiones.
+
+---
+
+**566. La presión de combustible en una inyección multipunto es de:**
+a) De 1 a 1,5 bar
+b) De 1,5 a 2,5 bar
+c) De 2,5 a 3,2 bar
+d) De 3,2 a 4,5 bar
+
+**Respuesta: c) De 2,5 a 3,2 bar**
+
+> 💡 Multipunto: ≈2,5 a 3,2 bar (la monopunto trabaja a ≈1 bar).
+
+---
+
+**567. ¿Qué herramienta se utiliza habitualmente para consultar los códigos de falla registrados por la ECU?**
+a) Un escáner de diagnóstico compatible con el vehículo
+b) Un cargador de batería doméstico
+c) Un manómetro de neumáticos
+d) Un medidor de presión de aceite mecánico
+
+**Respuesta: a) Un escáner de diagnóstico compatible con el vehículo**
+
+> 💡 Los códigos de falla (DTC) se leen con un escáner conectado a la ficha de diagnóstico (OBD).
+
+---
+
+**568. ¿Qué indicio puede alertar al conductor de que la ECU ha detectado una falla de sensor?**
+a) El cambio automático del color de la carrocería
+b) La desconexión de las luces exteriores
+c) El encendido de la luz de avería del motor
+d) La apertura de las ventanas
+
+**Respuesta: c) El encendido de la luz de avería del motor**
+
+> 💡 Al detectar una falla, la ECU enciende el testigo de avería del motor (check engine / MIL).
+
+---
+
+**569. ¿Qué puede ocurrir si la ECU detecta una falla en el sensor de posición del acelerador?**
+a) Puede limitar la respuesta del acelerador y activar un modo de protección
+b) Se desactiva necesariamente el sistema de frenos
+c) La ECU deja de controlar el motor sin registrar la falla
+d) El sistema siempre aumenta la apertura del acelerador
+
+**Respuesta: a) Puede limitar la respuesta del acelerador y activar un modo de protección**
+
+> 💡 Con falla del TPS o del pedal, la ECU limita la aceleración y entra en modo de emergencia.
+
+---
+
+**570. ¿Qué puede hacer la ECU cuando detecta una señal de sensor inválida?**
+a) Detener permanentemente todos los sistemas del vehículo
+b) Usar un valor de sustitución o una estrategia de emergencia
+c) Ignorar cualquier otra señal de sensor
+d) Aumentar siempre la potencia del motor
+
+**Respuesta: b) Usar un valor de sustitución o una estrategia de emergencia**
+
+> 💡 Ante una señal inválida, la ECU guarda el código y usa un valor de sustitución para seguir funcionando (modo de emergencia).
+
+---
+
+**571. ¿Qué función cumple la sonda lambda situada antes del catalizador?**
+a) Controlar el nivel de aceite
+b) Medir el oxígeno en los gases de escape para ayudar a ajustar la mezcla
+c) Regular la temperatura del refrigerante
+d) Medir la presión de los neumáticos
+
+**Respuesta: b) Medir el oxígeno en los gases de escape para ayudar a ajustar la mezcla**
+
+> 💡 La sonda precatalizador mide el oxígeno de los gases y la ECU corrige con eso la mezcla.
+
+---
+
+**572. ¿Qué síntoma puede indicar que un catalizador está obstruido?**
+a) Los limpiaparabrisas funcionan lentamente
+b) Pérdida de potencia y dificultad para acelerar
+c) El volante vibra únicamente al estacionar
+d) El nivel del refrigerante aumenta
+
+**Respuesta: b) Pérdida de potencia y dificultad para acelerar**
+
+> 💡 Un catalizador tapado restringe la salida de gases: el motor pierde potencia y le cuesta acelerar.
+
+---
+
+**573. ¿Qué componente suele recubrir la estructura interna de un catalizador para facilitar las reacciones químicas?**
+a) Aluminio sin recubrimiento
+b) Cobre y estaño exclusivamente
+c) Plomo y mercurio
+d) Metales preciosos como platino, paladio y rodio
+
+**Respuesta: d) Metales preciosos como platino, paladio y rodio**
+
+> 💡 El monolito cerámico está recubierto de platino, paladio y rodio, que catalizan las reacciones.
+
+---
+
+**574. ¿Qué gases contaminantes transforma principalmente un catalizador de tres vías?**
+a) Oxígeno, vapor de agua y nitrógeno
+b) Helio, ozono y dióxido de carbono
+c) Dióxido de carbono y vapor de agua
+d) Monóxido de carbono, hidrocarburos y óxidos de nitrógeno
+
+**Respuesta: d) Monóxido de carbono, hidrocarburos y óxidos de nitrógeno**
+
+> 💡 El catalizador de tres vías convierte CO, HC y NOx en CO₂, H₂O y N₂.
+
+---
+
+**575. ¿Cuál es la función principal del catalizador automotriz?**
+a) Aumentar la potencia del motor mediante más combustible
+b) Filtrar el aire que entra al habitáculo
+c) Reducir la cantidad de contaminantes en los gases de escape
+d) Enfriar el aceite del motor
+
+**Respuesta: c) Reducir la cantidad de contaminantes en los gases de escape**
+
+> 💡 El catalizador transforma los gases contaminantes del escape en gases inocuos.
+
+---
+
+**576. ¿Qué diferencia general existe entre las sondas lambda pre y postcatalizador?**
+a) La precatalizador mide la presión y la postcatalizador mide la velocidad
+b) La precatalizador ayuda a controlar la mezcla y la postcatalizador supervisa el catalizador
+c) La precatalizador está en la admisión y la postcatalizador en el depósito
+d) No tienen ninguna función relacionada con los gases de escape
+
+**Respuesta: b) La precatalizador ayuda a controlar la mezcla y la postcatalizador supervisa el catalizador**
+
+> 💡 La pre regula la mezcla; la post compara para supervisar el rendimiento del catalizador.
+
+---
+
+**577. ¿Qué puede indicar una señal anómala de la sonda postcatalizador?**
+a) Que el motor tiene demasiado aceite
+b) Que los neumáticos tienen poca presión
+c) Un posible problema en el catalizador o en la sonda
+d) Que la batería está completamente cargada
+
+**Respuesta: c) Un posible problema en el catalizador o en la sonda**
+
+> 💡 Si la post oscila igual que la pre, el catalizador ya no almacena oxígeno: catalizador agotado o sonda en falla.
+
+---
+
+**578. ¿Cuál es una función habitual de la sonda lambda postcatalizador?**
+a) Supervisar la eficiencia del catalizador
+b) Controlar la presión del combustible
+c) Medir la temperatura exterior
+d) Regular el funcionamiento del alternador
+
+**Respuesta: a) Supervisar la eficiencia del catalizador**
+
+> 💡 La sonda post supervisa la eficiencia del catalizador: con uno sano, su señal es casi estable.
+
+---
+
+**579. ¿Dónde se instala normalmente la sonda lambda postcatalizador?**
+a) Después del catalizador
+b) Dentro del depósito de combustible
+c) En el colector de admisión
+d) Antes del filtro de aire
+
+**Respuesta: a) Después del catalizador**
+
+> 💡 La sonda post va después del catalizador, en el escape.
+
+---
+
+**580. ¿Dónde se encuentra normalmente la sonda lambda precatalizador?**
+a) Antes del catalizador, en el flujo de gases de escape
+b) Después del silenciador
+c) En el depósito de combustible
+d) En el sistema de refrigeración
+
+**Respuesta: a) Antes del catalizador, en el flujo de gases de escape**
+
+> 💡 La sonda pre va antes del catalizador, en el flujo de gases de escape, cerca del múltiple.
 
 ---

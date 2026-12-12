@@ -12,7 +12,7 @@ No se edita a mano: se regenera desde la fuente con este pipeline.
 ```bash
 python3 web/build/build.py
 ```
-`build.py` parsea el examen a JSON, valida (4 opciones en opción múltiple —o 2 en
+`build.py` parsea el examen a JSON, valida (3 a 5 opciones en opción múltiple —o 2 en
 verdadero/falso—, respuesta y explicación por pregunta) y escribe
 `web/test-electricidad.html` con las preguntas y el logo embebidos.
 
@@ -47,6 +47,8 @@ verdadero/falso—, respuesta y explicación por pregunta) y escribe
      `# 🟩 2ª PARTE — …`; todo lo que sigue es **2ª parte** (campo `parte` en el JSON). El
      filtro del test agrupa los temas en `<optgroup>` por parte y ofrece "Toda la 1ª/2ª parte".
      Las preguntas de inyección van **debajo** de ese header.
+   - Las preguntas del **examen final** (Socrative) van debajo del header `# 🟨 EXAMEN FINAL — …`
+     (campo `parte` = 3); el filtro las agrupa aparte con "▸ Todo el examen final".
 3. Correr `python3 web/build/build.py`.
 4. Actualizar el conteo en el encabezado del examen si corresponde (la web toma la
    cantidad de forma dinámica, no hace falta tocarla).
