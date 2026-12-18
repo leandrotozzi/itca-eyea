@@ -30,7 +30,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -r web/guia web/test-electricidad.html _site/
+          cp -r web/guia web/test-electricidad.html web/bornes.html _site/
           echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=guia/"><link rel="canonical" href="guia/"><a href="guia/">Guía Visual</a>' > _site/index.html
           touch _site/.nojekyll
           # Versiona guia.css/guia.js por deploy: Pages los cachea 10 min y el celular seguía con el viejo

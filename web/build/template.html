@@ -75,7 +75,7 @@ header{position:sticky;top:0;z-index:40;
   .brand span{font-size:.66rem;letter-spacing:.1em}
   .navlink{padding:7px 6px}
 }
-@media(max-width:350px){
+@media(max-width:440px){
   .navtxt{display:none}
   .brand b{font-size:.86rem;letter-spacing:.02em}
 }
@@ -208,6 +208,15 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;background:var(--k
 .linkbtn.danger{color:var(--bad)}
 .hempty{color:var(--muted);font-size:.92rem;text-align:center;padding:8px 0 2px}
 .hidden{display:none!important}
+.dot.dok{background:var(--ok)!important;border-color:var(--ok)!important}
+.dot.dno{background:var(--bad)!important;border-color:var(--bad)!important}
+.live{display:inline-flex;gap:10px;margin-left:12px;font-weight:800;font-size:.95rem}
+.live .lok{color:var(--ok)} .live .lno{color:var(--bad)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.95rem;line-height:1.45}
+.fb.ok{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok);font-weight:700}
+.fb.no{background:var(--bad-bg);border:1px solid var(--bad-line)}
+.fb.no b{color:var(--bad)}
+.fb .go{display:block;margin-top:8px;font-size:.82rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -216,6 +225,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;background:var(--k
     <div class="logo"><img src="__LOGO__" alt="ITCA"></div>
     <div class="brand"><b class="display">ITCA <span class="spark">·</span> Electricidad</b><span>Test de práctica</span></div>
     <div class="grow"></div>
+    <a class="navlink" href="bornes.html" title="Juego de bornes" aria-label="Juego de bornes">🔌<span class="navtxt"> Bornes</span></a>
     <a class="navlink" href="guia/index.html" title="Guía visual" aria-label="Guía visual">📘<span class="navtxt"> Guía</span></a>
     <button class="iconbtn" id="themeBtn" title="Cambiar tema">◐</button>
   </div>
@@ -227,7 +237,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;background:var(--k
 <section id="view-config">
   <div class="panel pad">
     <h1 class="title display">Electricidad del Automóvil</h1>
-    <p class="lead">Practicá con teclado o mouse. Elegí cantidad y tema, y al final <b>calificás</b> — en las que fallás vas a ver el porqué. ⚡</p>
+    <p class="lead">Practicá con teclado o mouse. Elegí cantidad y tema, y con <b>corregir al instante</b> ves al toque si acertaste y el porqué; si no, calificás al final. ⚡</p>
     <div class="controls">
       <div class="field">
         <label>Cantidad</label>
@@ -241,6 +251,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;background:var(--k
     <div class="checks">
       <label class="check"><input type="checkbox" id="shufQ" checked> Mezclar preguntas</label>
       <label class="check"><input type="checkbox" id="shufO" checked> Mezclar opciones</label>
+      <label class="check"><input type="checkbox" id="instant" checked> Corregir al instante</label>
     </div>
     <div class="btnrow">
       <button class="btn primary" id="start">Comenzar ⚡</button>
@@ -262,7 +273,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;background:var(--k
   <div class="progwrap">
     <div class="progtop">
       <span class="lbl">Pregunta</span>
-      <span class="cnt"><b id="qCounter">1</b> / <span id="qTotal">20</span></span>
+      <span class="cnt"><b id="qCounter">1</b> / <span id="qTotal">20</span><span class="live hidden" id="live"><span class="lok">✓ <span id="liveOk">0</span></span><span class="lno">✗ <span id="liveNo">0</span></span></span></span>
     </div>
     <div class="bar"><i id="qBar"></i></div>
     <div class="dots" id="dots"></div>
@@ -274,7 +285,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;background:var(--k
     <span class="grow"></span>
     <button class="btn navy" id="btnGrade">Calificar</button>
   </div>
-  <p class="hint">Tip: apretá <kbd>1</kbd>–<kbd>4</kbd> para responder y pasar sola a la siguiente. Si te equivocás, volvé con <kbd>←</kbd> o tocá el punto.</p>
+  <p class="hint">Tip: apretá <kbd>1</kbd>–<kbd>4</kbd> para responder. Con <b>corregir al instante</b>, si acertás pasa sola; si fallás, leé el porqué y seguí con <kbd>Enter</kbd>.</p>
 </section>
 
 <!-- ===== RESULT ===== -->
@@ -293,8 +304,8 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;background:var(--k
 
 <script>
 const QUESTIONS = __DATA__;
-const KEY_BEST="itca_best_v2", KEY_FAILED="itca_failed_v2", KEY_THEME="itca_theme", KEY_HIST="itca_hist_v1";
-let current=[], idx=0, graded=false, reviewMode="wrong", advTimer=null;
+const KEY_BEST="itca_best_v2", KEY_FAILED="itca_failed_v2", KEY_THEME="itca_theme", KEY_HIST="itca_hist_v1", KEY_INSTANT="itca_instant";
+let current=[], idx=0, graded=false, reviewMode="wrong", advTimer=null, instant=true;
 
 const $=s=>document.querySelector(s);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -310,6 +321,10 @@ $("#themeBtn").addEventListener("click",()=>{
   document.documentElement.setAttribute("data-theme",next); ls.set(KEY_THEME,next);
 });
 
+/* ----- corregir al instante (preferencia) ----- */
+(function(){const v=ls.get(KEY_INSTANT); if(v!==null) document.getElementById("instant").checked=v==="1";
+  document.getElementById("instant").addEventListener("change",e=>ls.set(KEY_INSTANT,e.target.checked?"1":"0"));})();
+
 /* ----- init ----- */
 (function init(){
   const sel=$("#tema");
@@ -317,6 +332,8 @@ $("#themeBtn").addEventListener("click",()=>{
     const qs=QUESTIONS.filter(q=>q.parte===p); if(!qs.length) return;
     const g=document.createElement("optgroup"); g.label=label;
     const all=document.createElement("option"); all.value="__P"+p+"__"; all.textContent=allLabel+" ("+qs.length+")"; g.appendChild(all);
+    const sims=qs.filter(q=>q.bloque.startsWith("Repaso 2º parcial"));
+    if(sims.length){const o=document.createElement("option");o.value="__SIM__";o.textContent="▸ Todos los simulacros de repaso ("+sims.length+")";g.appendChild(o);}
     [...new Set(qs.map(q=>q.bloque))].forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;g.appendChild(o);});
     sel.appendChild(g);
   });
@@ -379,14 +396,14 @@ function startWith(pool,opts){
   opts=opts||{};
   let list=$("#shufQ").checked?shuffle(pool):pool.slice();
   const n=parseInt($("#cant").value,10); if(n>0 && !opts.all) list=list.slice(0,n);
-  current=prepare(list); idx=0; graded=false;
+  current=prepare(list); idx=0; graded=false; instant=$("#instant").checked;
   show("quiz"); $("#qTotal").textContent=current.length; buildDots(); renderCard();
   window.scrollTo(0,0);
 }
 $("#start").addEventListener("click",()=>{
   const t=$("#tema").value;
   const mp=/^__P(\d)__$/.exec(t);
-  const pool = t==="__RES__" ? QUESTIONS.filter(q=>q.res) : mp ? QUESTIONS.filter(q=>q.parte===+mp[1]) : (t?QUESTIONS.filter(q=>q.bloque===t):QUESTIONS);
+  const pool = t==="__RES__" ? QUESTIONS.filter(q=>q.res) : t==="__SIM__" ? QUESTIONS.filter(q=>q.bloque.startsWith("Repaso 2º parcial")) : mp ? QUESTIONS.filter(q=>q.parte===+mp[1]) : (t?QUESTIONS.filter(q=>q.bloque===t):QUESTIONS);
   startWith(pool);
 });
 
@@ -408,6 +425,8 @@ function paintDots(){
   document.querySelectorAll("#dots .dot").forEach((d,i)=>{
     d.classList.toggle("ans",current[i].chosen!==null);
     d.classList.toggle("cur",i===idx);
+    d.classList.toggle("dok",instant&&current[i].chosen!==null&&current[i].chosen===current[i].correctPos);
+    d.classList.toggle("dno",instant&&current[i].chosen!==null&&current[i].chosen!==current[i].correctPos);
   });
 }
 
@@ -419,21 +438,43 @@ function renderCard(){
   const c=$("#card"); c.classList.remove("fade"); void c.offsetWidth; c.classList.add("fade");
   let html='<span class="tag">'+esc(it.ref.bloque)+'</span>';
   html+='<div class="qtext">'+esc(it.ref.pregunta)+'</div><div class="opts">';
+  const locked=instant && it.chosen!==null;
   it.opts.forEach((o,oi)=>{
-    const sel=it.chosen===oi?" sel":"";
-    html+='<button class="opt'+sel+'" data-oi="'+oi+'"><span class="keycap">'+(oi+1)+'</span><span>'+esc(o.t)+'</span></button>';
+    let cls=it.chosen===oi?" sel":"", mark="";
+    if(locked){ cls=""; if(oi===it.correctPos){cls=" correct";mark="✓";} else if(oi===it.chosen){cls=" wrong";mark="✗";} }
+    html+='<button class="opt'+cls+'" data-oi="'+oi+'"'+(locked?" disabled":"")+'><span class="keycap">'+(oi+1)+'</span><span>'+esc(o.t)+'</span>'+(mark?'<span class="mark">'+mark+'</span>':'')+'</button>';
   });
   html+='</div>';
+  if(locked){
+    const last=idx===current.length-1, go=last?"Enter para calificar":"Enter o → para seguir";
+    if(it.chosen===it.correctPos) html+='<div class="fb ok">✓ ¡Correcta!'+(last?'<span class="go">'+go+'</span>':'')+'</div>';
+    else html+='<div class="fb no"><b>✗ Incorrecta.</b> '+(it.ref.nota?'💡 '+esc(it.ref.nota):'')+'<span class="go">'+go+'</span></div>';
+  }
   c.innerHTML=html;
   c.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>select(parseInt(b.dataset.oi,10))));
   $("#qCounter").textContent=idx+1;
   const done=current.filter(x=>x.chosen!==null).length;
   $("#qBar").style.width=(done/current.length*100)+"%";
   $("#btnPrev").disabled=idx===0; $("#btnNext").disabled=idx===current.length-1;
-  paintDots();
+  paintDots(); paintLive();
+}
+function paintLive(){
+  $("#live").classList.toggle("hidden",!instant);
+  if(!instant) return;
+  let ok=0,no=0; current.forEach(x=>{ if(x.chosen===null) return; if(x.chosen===x.correctPos) ok++; else no++; });
+  $("#liveOk").textContent=ok; $("#liveNo").textContent=no;
 }
 function select(oi){
-  const it=current[idx]; it.chosen=oi;
+  const it=current[idx];
+  if(instant){
+    if(it.chosen!==null) return;
+    it.chosen=oi; renderCard();
+    const from=idx;
+    if(oi===it.correctPos && idx<current.length-1){ clearTimeout(advTimer); advTimer=setTimeout(()=>{ if(idx===from){ idx=from+1; renderCard(); } },650); }
+    else if(idx===current.length-1) $("#btnGrade").focus();
+    return;
+  }
+  it.chosen=oi;
   document.querySelectorAll("#card .opt").forEach((b,i)=>b.classList.toggle("sel",i===oi));
   const done=current.filter(x=>x.chosen!==null).length;
   $("#qBar").style.width=(done/current.length*100)+"%"; paintDots();
@@ -488,7 +529,7 @@ function renderResult(correct,pct,failedNums){
   setChips(); renderReview();
   // actions
   const a=$("#actions"); a.innerHTML="";
-  a.appendChild(mkBtn("↻ Reintentar","btn primary",()=>{current.forEach(i=>i.chosen=null);current=prepare(current.map(i=>i.ref));idx=0;graded=false;show("quiz");buildDots();renderCard();window.scrollTo(0,0);}));
+  a.appendChild(mkBtn("↻ Reintentar","btn primary",()=>{current.forEach(i=>i.chosen=null);current=prepare(current.map(i=>i.ref));idx=0;graded=false;instant=$("#instant").checked;show("quiz");buildDots();renderCard();window.scrollTo(0,0);}));
   if(failedNums.length) a.appendChild(mkBtn("Practicar las "+failedNums.length+" que fallé","btn navy",()=>{const pool=QUESTIONS.filter(q=>failedNums.includes(q.n));startWith(pool);}));
   a.appendChild(mkBtn("🏠 Nuevo test","btn ghost",()=>{show("config");const bb=ls.get(KEY_BEST);if(bb)$("#best").textContent="🏆 Mejor: "+bb;renderHistoryPanel();window.scrollTo(0,0);}));
   window.scrollTo({top:0,behavior:"smooth"});

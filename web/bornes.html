@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITCA · Bornes: relés y bobina</title>
+<style>
+:root{
+  --navy:#0a1a4f; --spark:#ffb020; --bg:#eef1f7; --bg2:#e3e8f2; --panel:#fff; --ink:#101828; --muted:#5b6a86;
+  --line:#d7deec; --line2:#c3cde0; --ok:#15915b; --ok-bg:#e4f7ec; --ok-line:#9bdcb9;
+  --bad:#c62a3c; --bad-bg:#fdeaec; --bad-line:#f1b1b8; --wire:#33436a;
+  --shadow:0 1px 2px rgba(16,24,48,.06), 0 10px 30px rgba(16,24,48,.08);
+}
+@media (prefers-color-scheme:dark){ :root{
+  --navy:#8fa6ff; --spark:#ffc24a; --bg:#080c18; --bg2:#0c1222; --panel:#111a2e; --ink:#e9eefb; --muted:#93a2c2;
+  --line:#22314f; --line2:#2e3f63; --ok:#3fd98a; --ok-bg:#0f2a1e; --ok-line:#26603f;
+  --bad:#ff6b78; --bad-bg:#2a1218; --bad-line:#5a2530; --wire:#b7c4e4;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 40px rgba(0,0,0,.5);
+}}
+:root[data-theme="light"]{
+  --navy:#0a1a4f; --spark:#ffb020; --bg:#eef1f7; --bg2:#e3e8f2; --panel:#fff; --ink:#101828; --muted:#5b6a86;
+  --line:#d7deec; --line2:#c3cde0; --ok:#15915b; --ok-bg:#e4f7ec; --ok-line:#9bdcb9;
+  --bad:#c62a3c; --bad-bg:#fdeaec; --bad-line:#f1b1b8; --wire:#33436a;
+  --shadow:0 1px 2px rgba(16,24,48,.06), 0 10px 30px rgba(16,24,48,.08);
+}
+:root[data-theme="dark"]{
+  --navy:#8fa6ff; --spark:#ffc24a; --bg:#080c18; --bg2:#0c1222; --panel:#111a2e; --ink:#e9eefb; --muted:#93a2c2;
+  --line:#22314f; --line2:#2e3f63; --ok:#3fd98a; --ok-bg:#0f2a1e; --ok-line:#26603f;
+  --bad:#ff6b78; --bad-bg:#2a1218; --bad-line:#5a2530; --wire:#b7c4e4;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 40px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;
+  font-family:"Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.display{font-family:"Futura","Century Gothic","Trebuchet MS",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:18px 18px 80px}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{max-width:760px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.hbar img{width:38px;height:38px;border-radius:10px;background:#fff;padding:3px}
+.brand b{display:block;font-size:1rem;white-space:nowrap}
+.brand span{font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.grow{flex:1}
+.navlink{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.iconbtn{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:1rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+h1{font-size:1.6rem;margin:6px 0 4px}
+.lead{color:var(--muted);margin:0 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tab{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-weight:700;font-size:.88rem}
+.tab.on{background:var(--navy);border-color:var(--navy);color:var(--panel)}
+.tab .ck{color:var(--ok);margin-left:4px}
+.tab.on .ck{color:inherit}
+.score{display:flex;gap:14px;font-weight:800;margin-left:auto}
+.score .ok{color:var(--ok)} .score .no{color:var(--bad)} .score .st{color:var(--spark)}
+.toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ex-title{font-size:1.15rem;margin:0 0 4px}
+.ex-desc{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+svg.dg{width:100%;height:auto;display:block;user-select:none}
+.w{fill:none;stroke:var(--wire);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.w.thick{stroke-width:3.2} .w.thin{stroke-width:1.3} .w.dash{stroke-dasharray:5 4;stroke-width:1.4}
+.box{fill:none;stroke:var(--line2);stroke-width:1.6;stroke-dasharray:6 5}
+.solid{fill:var(--bg2);stroke:var(--wire);stroke-width:1.6}
+.dotc{fill:var(--wire)}
+.lbl{fill:var(--muted);font-size:11px;text-anchor:middle}
+.lbl.b{fill:var(--ink);font-weight:700;font-size:12px}
+.slot{cursor:pointer}
+.slot rect{fill:var(--panel);stroke:var(--spark);stroke-width:2;stroke-dasharray:4 3;rx:7}
+.slot text{fill:var(--ink);font-weight:800;font-size:14px;text-anchor:middle;dominant-baseline:central}
+.slot.sel rect{stroke-dasharray:none;stroke-width:3;fill:color-mix(in srgb,var(--spark) 22%,var(--panel))}
+.slot.done{cursor:default}
+.slot.done rect{stroke:var(--ok);stroke-dasharray:none;fill:var(--ok-bg)}
+.slot.done text{fill:var(--ok)}
+.slot.err rect{stroke:var(--bad);stroke-dasharray:none;fill:var(--bad-bg)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.slot.err{animation:shake .25s 2}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 6px}
+.chip{min-width:54px;border:1.5px solid var(--line2);background:var(--bg2);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
+.chip:hover{border-color:var(--spark)}
+.chip:disabled{opacity:.45;cursor:default}
+.hint{text-align:center;color:var(--muted);font-size:.86rem;min-height:1.3em}
+.fb{margin-top:12px;padding:11px 14px;border-radius:12px;font-size:.93rem}
+.fb.ok{background:var(--ok-bg);border:1px solid var(--ok-line)}
+.fb.ok b{color:var(--ok)}
+.fb.no{background:var(--bad-bg);border:1px solid var(--bad-line)}
+.fb.no b{color:var(--bad)}
+.legend{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:.9rem}
+.legend li{display:flex;gap:10px;align-items:baseline}
+.legend .n{flex:0 0 44px;font-weight:800;color:var(--ok);text-align:right}
+.btnrow{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.btn{border:none;border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+.btn.primary{background:var(--spark);color:#2a1c00}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line2)}
+.q{font-size:1.15rem;font-weight:700;margin:8px 0 14px}
+.qopts{display:grid;gap:9px}
+.qopt{text-align:left;border:1.5px solid var(--line2);background:var(--bg2);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit;cursor:pointer}
+.qopt.correct{border-color:var(--ok-line);background:var(--ok-bg)}
+.qopt.wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+.qgrid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+.qgrid .qopt{text-align:center;font-weight:800;font-size:1.1rem}
+.prog{color:var(--muted);font-size:.85rem}
+.hidden{display:none!important}
+.foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
+@media (max-width:520px){ .navtxt{display:none} h1{font-size:1.3rem} .chip{min-width:48px;padding:8px 10px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <img src="guia/logo.png" alt="ITCA">
+    <div class="brand"><b class="display">ITCA · Bornes</b><span>Relés y bobina</span></div>
+    <div class="grow"></div>
+    <a class="navlink" href="test-electricidad.html" title="Test">📝<span class="navtxt"> Test</span></a>
+    <a class="navlink" href="guia/index.html" title="Guía">📘<span class="navtxt"> Guía</span></a>
+    <button class="iconbtn" id="themeBtn" title="Cambiar tema">◐</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 class="display">Completá los bornes ⚡</h1>
+  <p class="lead">Tocá un <b>?</b> del esquema y después el número que va ahí. Se corrige al instante. Con teclado: <kbd>Tab</kbd> entre bornes y escribí el número (<kbd>a</kbd> para 87a).</p>
+
+  <div class="toprow">
+    <div class="tabs" id="tabs"></div>
+    <div class="score"><span class="ok" title="Aciertos">✓ <span id="sOk">0</span></span><span class="no" title="Errores">✗ <span id="sNo">0</span></span><span class="st" title="Racha">🔥 <span id="sSt">0</span></span></div>
+  </div>
+
+  <section class="panel" id="exPanel">
+    <h2 class="ex-title display" id="exTitle"></h2>
+    <p class="ex-desc" id="exDesc"></p>
+    <div id="svgBox"></div>
+    <div class="bank" id="bank"></div>
+    <div class="hint" id="hint"></div>
+    <div id="fb"></div>
+    <ul class="legend" id="legend"></ul>
+    <div class="btnrow" id="exBtns"></div>
+  </section>
+
+  <section class="panel hidden" id="quizPanel">
+    <div class="toprow"><h2 class="ex-title display" style="margin:0">Borne rápido</h2><span class="grow"></span><span class="prog" id="qProg"></span></div>
+    <div class="q" id="qText"></div>
+    <div class="qopts" id="qOpts"></div>
+    <div id="qFb"></div>
+    <div class="btnrow" id="qBtns"></div>
+  </section>
+
+  <p class="foot">Designación DIN 72552. Relé: convención habitual 86 = + y 85 = − de la bobina (algunos fabricantes la invierten; con diodo, respetá la polaridad).</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- tema (compartido con el test) ---------- */
+(function(){const t=ls.get("itca_theme"); if(t) document.documentElement.setAttribute("data-theme",t);})();
+$("#themeBtn").addEventListener("click",()=>{
+  const cur=document.documentElement.getAttribute("data-theme");
+  const isDark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  const next=isDark?"light":"dark"; document.documentElement.setAttribute("data-theme",next); ls.set("itca_theme",next);
+});
+
+/* ---------- significado de cada borne ---------- */
+const DESC={
+  "15":"Positivo bajo contacto: tiene tensión solo con la llave en contacto/marcha.",
+  "30":"Positivo directo de batería: siempre con tensión. En el relé, es el común del contacto de potencia.",
+  "31":"Masa (negativo de batería / chasis).",
+  "50":"Comando del motor de arranque: tiene tensión solo con la llave en posición de arranque.",
+  "1":"Bobina: negativo del primario. Va al ruptor o al módulo, que lo pone a masa durante el dwell y lo corta para generar la chispa.",
+  "4":"Bobina: salida de alta tensión del secundario (cable al distribuidor o a la bujía).",
+  "85":"Relé: extremo de la bobina que va a masa (−), a menudo comandado por la ECU.",
+  "86":"Relé: extremo de la bobina que va al positivo de comando (+).",
+  "87":"Relé: contacto normalmente abierto. Recibe el 30 cuando la bobina se energiza; alimenta la carga.",
+  "87a":"Relé: contacto normalmente cerrado. Está unido al 30 en reposo y se abre al energizar la bobina."
+};
+
+/* ---------- esquemas ---------- */
+// Cada slot: x,y (centro), ans (borne correcto). Paths con class w (cable).
+const COIL=(x,y,n,r,cls)=>{let d="M"+x+" "+y;for(let i=0;i<n;i++)d+=" a"+r+" "+r+" 0 0 1 0 "+(2*r);return '<path class="w '+cls+'" d="'+d+'"/>';};
+const GND=(x,y)=>'<path class="w" d="M'+x+' '+y+' v8 M'+(x-12)+' '+(y+8)+' h24 M'+(x-8)+' '+(y+13)+' h16 M'+(x-4)+' '+(y+18)+' h8"/>';
+const EX=[
+ {id:"rele", nombre:"Relé simple", titulo:"Relé de 4 bornes (contacto NA)",
+  desc:"Bobina a la izquierda, contacto de potencia a la derecha. En reposo el contacto está abierto.",
+  vb:"0 0 420 262", bank:["30","31","85","86","87","87a","15"],
+  svg:'<rect class="box" x="40" y="18" width="340" height="168" rx="12"/>'+
+      '<text class="lbl" x="210" y="36">relé (reposo)</text>'+
+      '<rect class="solid" x="136" y="60" width="28" height="64" rx="3"/><path class="w" d="M136 112 L164 72"/>'+
+      '<path class="w" d="M150 60 V46 H70 V206"/><path class="w" d="M150 124 V206"/>'+
+      '<path class="w dash" d="M164 92 H262"/>'+
+      '<path class="w" d="M250 206 V150"/><circle class="dotc" cx="250" cy="150" r="4"/><path class="w thick" d="M250 150 L292 102"/>'+
+      '<path class="w" d="M320 206 V100 H302"/><circle class="dotc" cx="302" cy="100" r="4"/>'+
+      '<text class="lbl" x="70" y="250">+ comando</text><text class="lbl" x="150" y="250">− comando</text>'+
+      '<text class="lbl" x="250" y="250">+ batería</text><text class="lbl" x="320" y="250">a la carga</text>',
+  slots:[{x:70,y:220,ans:"86"},{x:150,y:220,ans:"85"},{x:250,y:220,ans:"30"},{x:320,y:220,ans:"87"}]},
+ {id:"inv", nombre:"Relé inversor", titulo:"Relé inversor de 5 bornes",
+  desc:"El brazo del contacto está en reposo. Identificá el común, el contacto de reposo (NC) y el de trabajo (NA).",
+  vb:"0 0 460 262", bank:["30","31","85","86","87","87a","15"],
+  svg:'<rect class="box" x="30" y="18" width="400" height="168" rx="12"/>'+
+      '<text class="lbl" x="230" y="36">relé inversor (reposo)</text>'+
+      '<rect class="solid" x="124" y="60" width="28" height="64" rx="3"/><path class="w" d="M124 112 L152 72"/>'+
+      '<path class="w" d="M138 60 V46 H58 V206"/><path class="w" d="M138 124 V206"/>'+
+      '<path class="w dash" d="M152 92 H272"/>'+
+      '<path class="w" d="M240 206 V156"/><circle class="dotc" cx="240" cy="156" r="4"/><path class="w thick" d="M240 156 L318 128"/>'+
+      '<path class="w" d="M330 206 V128 H318"/><circle class="dotc" cx="318" cy="128" r="4"/>'+
+      '<path class="w" d="M400 206 V84 H312"/><circle class="dotc" cx="312" cy="84" r="4"/>'+
+      '<text class="lbl" x="58" y="250">+ comando</text><text class="lbl" x="138" y="250">− comando</text>'+
+      '<text class="lbl" x="240" y="250">común</text><text class="lbl" x="330" y="250">reposo</text><text class="lbl" x="400" y="250">activado</text>',
+  slots:[{x:58,y:220,ans:"86"},{x:138,y:220,ans:"85"},{x:240,y:220,ans:"30"},{x:330,y:220,ans:"87a"},{x:400,y:220,ans:"87"}]},
+ {id:"bobina", nombre:"Bobina 15-1-4", titulo:"Bobina de encendido convencional",
+  desc:"Primario (pocas espiras, alambre grueso) y secundario (muchas espiras, alambre fino) con un extremo común.",
+  vb:"0 0 420 250", bank:["1","4","15","30","31","50"],
+  svg:'<text class="lbl" x="100" y="16">+ desde la llave</text><text class="lbl" x="210" y="16">alta tensión</text><text class="lbl" x="320" y="16">a ruptor / módulo</text>'+
+      '<rect class="box" x="60" y="62" width="300" height="170" rx="14"/>'+
+      '<path class="w" d="M100 50 V86 H160 V100"/>'+COIL(160,100,5,8,"thick")+'<path class="w" d="M160 180 V210 H320 V50"/>'+
+      '<path class="w" d="M210 50 V74 H262 V90"/>'+COIL(262,90,9,5,"thin")+'<path class="w" d="M262 180 V210"/><circle class="dotc" cx="262" cy="210" r="4"/>'+
+      '<path class="w" d="M205 96 V184 M213 96 V184"/>'+
+      '<text class="lbl" x="135" y="145">primario</text><text class="lbl" x="300" y="140">secundario</text>',
+  slots:[{x:100,y:36,ans:"15"},{x:210,y:36,ans:"4"},{x:320,y:36,ans:"1"}]},
+ {id:"circ", nombre:"Circuito de encendido", titulo:"Circuito de encendido completo",
+  desc:"Batería, llave de contacto, bobina, módulo y bujía. Completá los bornes de la llave, la bobina y la masa.",
+  vb:"0 0 590 330", bank:["1","4","15","30","31","50","87"],
+  svg:'<path class="w" d="M30 150 h40 M38 162 h24 M30 174 h40 M38 186 h24"/><text class="lbl b" x="84" y="156">+</text><text class="lbl b" x="84" y="192">−</text><text class="lbl" x="50" y="216">batería</text>'+
+      '<path class="w" d="M50 150 V60 H112"/>'+
+      '<rect class="solid" x="160" y="34" width="90" height="100" rx="10"/><text class="lbl b" x="205" y="90">llave</text>'+
+      '<path class="w" d="M136 60 H160"/>'+
+      '<path class="w" d="M250 60 H272"/><path class="w" d="M318 60 H348"/>'+
+      '<path class="w" d="M250 110 H272"/><path class="w" d="M295 124 V250 H260"/>'+
+      '<rect class="solid" x="170" y="232" width="90" height="38" rx="8"/><text class="lbl b" x="215" y="255">arranque</text>'+
+      '<rect class="solid" x="400" y="34" width="90" height="100" rx="10"/><text class="lbl b" x="445" y="90">bobina</text>'+
+      '<path class="w" d="M396 60 H400"/>'+
+      '<path class="w" d="M445 164 V188"/><rect class="solid" x="410" y="188" width="70" height="40" rx="8"/><text class="lbl b" x="445" y="212">módulo</text>'+
+      '<path class="w" d="M445 228 V246"/>'+GND(445,246)+
+      '<path class="w" d="M490 60 H496 M544 60 H560 V90"/><rect class="solid" x="550" y="90" width="20" height="40" rx="4"/><text class="lbl" x="560" y="146">bujía</text><path class="w" d="M560 130 V150"/>'+GND(560,150)+
+      '<path class="w" d="M50 186 V280"/>'+GND(50,304)+'<path class="w" d="M50 280 V304"/>',
+  slots:[{x:124,y:60,ans:"30"},{x:295,y:60,ans:"15"},{x:295,y:110,ans:"50"},{x:372,y:60,ans:"15"},{x:445,y:150,ans:"1"},{x:520,y:60,ans:"4"},{x:50,y:288,ans:"31"}]},
+];
+
+/* ---------- estado ---------- */
+let S={ok:0,no:0,st:0}, cur=0, sel=null, filled={}, mistakes=0, mode="ex";
+const DONE=JSON.parse(ls.get("itca_bornes_done")||"{}");
+function score(ok){ if(ok){S.ok++;S.st++;} else {S.no++;S.st=0;} $("#sOk").textContent=S.ok;$("#sNo").textContent=S.no;$("#sSt").textContent=S.st; }
+
+function renderTabs(){
+  const t=$("#tabs"); t.innerHTML="";
+  EX.forEach((e,i)=>{const b=document.createElement("button");b.className="tab"+(mode==="ex"&&i===cur?" on":"");
+    b.innerHTML=esc(e.nombre)+(DONE[e.id]?'<span class="ck">✓</span>':'');b.onclick=()=>{mode="ex";cur=i;loadEx();};t.appendChild(b);});
+  const q=document.createElement("button");q.className="tab"+(mode==="quiz"?" on":"");q.textContent="⚡ Borne rápido";q.onclick=startQuiz;t.appendChild(q);
+}
+
+function loadEx(){
+  const e=EX[cur]; filled={}; sel=null; mistakes=0;
+  $("#exPanel").classList.remove("hidden"); $("#quizPanel").classList.add("hidden");
+  $("#exTitle").textContent=e.titulo; $("#exDesc").textContent=e.desc;
+  $("#fb").innerHTML=""; $("#legend").innerHTML=""; $("#exBtns").innerHTML="";
+  let s='<svg class="dg" viewBox="'+e.vb+'" role="img" aria-label="'+esc(e.titulo)+'">'+e.svg;
+  // orden de los slots aleatorio no; se respeta el del dibujo
+  e.slots.forEach((sl,i)=>{ s+='<g class="slot" data-i="'+i+'" tabindex="0" role="button" aria-label="Borne vacío"><rect x="'+(sl.x-24)+'" y="'+(sl.y-14)+'" width="48" height="28"/><text x="'+sl.x+'" y="'+sl.y+'">?</text></g>'; });
+  s+='</svg>'; $("#svgBox").innerHTML=s;
+  document.querySelectorAll(".slot").forEach(g=>{
+    g.addEventListener("click",()=>pick(+g.dataset.i));
+    g.addEventListener("focus",()=>pick(+g.dataset.i));
+  });
+  const bank=$("#bank"); bank.innerHTML="";
+  e.bank.slice().sort((a,b)=>parseFloat(a)-parseFloat(b)||a.length-b.length).forEach(n=>{
+    const c=document.createElement("button");c.className="chip";c.textContent=n;c.onclick=()=>place(n);bank.appendChild(c);});
+  renderTabs(); pick(0);
+}
+function pick(i){
+  if(filled[i]) { i=nextEmpty(i); if(i<0) return; }
+  sel=i; document.querySelectorAll(".slot").forEach(g=>g.classList.toggle("sel",+g.dataset.i===sel));
+  $("#hint").textContent="Elegí el número para el borne marcado.";
+}
+function nextEmpty(from){ const n=EX[cur].slots.length; for(let k=1;k<=n;k++){const j=(from+k)%n; if(!filled[j]) return j;} return -1; }
+function place(n){
+  if(sel===null||filled[sel]) return;
+  const e=EX[cur], sl=e.slots[sel], g=document.querySelector('.slot[data-i="'+sel+'"]');
+  if(n===sl.ans){
+    filled[sel]=n; score(true);
+    g.classList.remove("sel","err"); g.classList.add("done"); g.querySelector("text").textContent=n; g.setAttribute("aria-label","Borne "+n);
+    $("#fb").innerHTML='<div class="fb ok"><b>✓ '+esc(n)+'.</b> '+esc(DESC[n])+'</div>';
+    const li=document.createElement("li"); li.innerHTML='<span class="n">'+esc(n)+'</span><span>'+esc(DESC[n])+'</span>';
+    if(![...$("#legend").children].some(x=>x.firstChild.textContent===n)) $("#legend").appendChild(li);
+    const nx=nextEmpty(sel);
+    if(nx<0) finishEx(); else pick(nx);
+  } else {
+    mistakes++; score(false);
+    g.classList.remove("err"); void g.getBBox(); g.classList.add("err");
+    setTimeout(()=>g.classList.remove("err"),700);
+    $("#fb").innerHTML='<div class="fb no"><b>✗ No es el '+esc(n)+'.</b> '+esc(DESC[n]||"")+'</div>';
+  }
+}
+function finishEx(){
+  sel=null; document.querySelectorAll(".slot").forEach(g=>g.classList.remove("sel"));
+  const e=EX[cur]; DONE[e.id]=1; ls.set("itca_bornes_done",JSON.stringify(DONE));
+  $("#hint").textContent="";
+  $("#fb").innerHTML='<div class="fb ok"><b>🎉 ¡Completo!</b> '+(mistakes?mistakes+' error'+(mistakes>1?'es':'')+' en el camino.':'Sin errores, impecable.')+'</div>';
+  const b=$("#exBtns"); b.innerHTML="";
+  const r=document.createElement("button");r.className="btn ghost";r.textContent="↻ Repetir";r.onclick=loadEx;b.appendChild(r);
+  const nx=document.createElement("button");nx.className="btn primary";
+  if(cur<EX.length-1){nx.textContent="Siguiente esquema →";nx.onclick=()=>{cur++;loadEx();};}
+  else {nx.textContent="⚡ Borne rápido →";nx.onclick=startQuiz;}
+  b.appendChild(nx); nx.focus();
+  renderTabs();
+}
+
+/* teclado: número directo sobre el borne seleccionado (a = 87a) */
+let typed="", typedT=null;
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  if(mode==="quiz"){ quizKey(e); return; }
+  if(sel===null) return;
+  const k=e.key.toLowerCase();
+  if(k==="a"){ typed="87a"; }
+  else if(/^[0-9]$/.test(k)){ typed+=k; }
+  else return;
+  e.preventDefault(); clearTimeout(typedT);
+  const bank=EX[cur].bank;
+  const exact=bank.includes(typed), longer=bank.some(n=>n!==typed&&n.startsWith(typed));
+  $("#hint").textContent="Escribiste: "+typed;
+  if(exact && !longer){ const t=typed; typed=""; place(t); }
+  else if(!exact && !longer){ typed=""; $("#hint").textContent="Ese número no está en la lista."; }
+  else typedT=setTimeout(()=>{ const t=typed; typed=""; if(bank.includes(t)) place(t); },650);
+});
+
+/* ---------- borne rápido ---------- */
+const QA=[
+ ["Positivo bajo contacto (con la llave en marcha)","15"],["Positivo directo de batería, siempre con tensión","30"],
+ ["Masa","31"],["Comando del motor de arranque","50"],["Bobina de encendido: negativo del primario (al ruptor o módulo)","1"],
+ ["Bobina de encendido: salida de alta tensión","4"],["Bobina de encendido: alimentación positiva del primario","15"],
+ ["Relé: positivo de la bobina (convención habitual)","86"],["Relé: masa / negativo de la bobina (convención habitual)","85"],
+ ["Relé: común del contacto de potencia","30"],["Relé: contacto normalmente abierto","87"],["Relé: contacto normalmente cerrado","87a"],
+ ["Relé inversor en reposo: el 30 está unido al…","87a"],["Relé inversor activado: el 30 está unido al…","87"],
+ ["Bobina convencional: el primario está entre el 15 y el…","1"],["Bobina convencional: el secundario está entre el 4 y el…","1"],
+ ["Relé de bomba: borne que alimenta a la bomba cuando la ECU activa el relé","87"],["Borne que el módulo pone a masa durante el dwell","1"]
+];
+const ALLN=["1","4","15","30","31","50","85","86","87","87a"];
+let Q=[], qi=0, qok=0, qAns=false;
+function startQuiz(){
+  mode="quiz"; renderTabs();
+  $("#exPanel").classList.add("hidden"); $("#quizPanel").classList.remove("hidden");
+  // mitad "descripción → número", mitad "número → descripción"
+  const a=shuffle(QA).slice(0,10).map(([t,n])=>({kind:"num",text:t,ans:n,opts:ALLN}));
+  const uniq=Object.keys(DESC);
+  const b=shuffle(uniq).slice(0,6).map(n=>({kind:"desc",text:"¿Qué es el borne "+n+"?",ans:DESC[n],
+    opts:shuffle([DESC[n]].concat(shuffle(uniq.filter(x=>x!==n)).slice(0,3).map(x=>DESC[x])))}));
+  Q=shuffle(a.concat(b)); qi=0; qok=0; renderQ();
+}
+function renderQ(){
+  qAns=false; const q=Q[qi];
+  $("#qProg").textContent=(qi+1)+" / "+Q.length; $("#qText").textContent=q.text; $("#qFb").innerHTML=""; $("#qBtns").innerHTML="";
+  const box=$("#qOpts"); box.className="qopts"+(q.kind==="num"?" qgrid":""); box.innerHTML="";
+  q.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="qopt";b.textContent=(q.kind==="desc"?(i+1)+". ":"")+o;b.onclick=()=>answerQ(o,b);box.appendChild(b);});
+}
+function answerQ(o,btn){
+  if(qAns) return; qAns=true; const q=Q[qi], ok=o===q.ans; score(ok); if(ok) qok++;
+  [...$("#qOpts").children].forEach((b,i)=>{ if(q.opts[i]===q.ans) b.classList.add("correct"); });
+  if(!ok) btn.classList.add("wrong");
+  const n=q.kind==="num"?q.ans:Object.keys(DESC).find(k=>DESC[k]===q.ans);
+  $("#qFb").innerHTML=ok?'<div class="fb ok"><b>✓ Correcto.</b> '+esc(n)+': '+esc(DESC[n])+'</div>':'<div class="fb no"><b>✗ Era el '+esc(n)+'.</b> '+esc(DESC[n])+'</div>';
+  const b=document.createElement("button");b.className="btn primary";
+  if(qi<Q.length-1){b.textContent="Siguiente →";b.onclick=()=>{qi++;renderQ();};}
+  else {b.textContent="Ver resultado";b.onclick=quizEnd;}
+  $("#qBtns").appendChild(b);
+  if(ok && qi<Q.length-1) setTimeout(()=>{ if(qAns && Q[qi]===q){ qi++; renderQ(); } },900);
+}
+function quizEnd(){
+  const pct=Math.round(qok/Q.length*100);
+  $("#qText").textContent="Resultado: "+qok+" / "+Q.length+" ("+pct+"%) "+(pct>=90?"🔥":pct>=70?"👍":"— a repasar");
+  $("#qOpts").innerHTML=""; $("#qFb").innerHTML=""; $("#qProg").textContent="";
+  const b=$("#qBtns"); b.innerHTML="";
+  const r=document.createElement("button");r.className="btn primary";r.textContent="↻ Otra ronda";r.onclick=startQuiz;b.appendChild(r);
+}
+function quizKey(e){
+  const q=Q[qi]; if(!q) return;
+  if(e.key==="Enter"){ const b=$("#qBtns button"); if(b){e.preventDefault();b.click();} return; }
+  if(qAns) return;
+  if(q.kind==="desc" && /^[1-4]$/.test(e.key)){ e.preventDefault(); const b=$("#qOpts").children[+e.key-1]; b.click(); }
+}
+
+loadEx();
+</script>
+</body>
+</html>

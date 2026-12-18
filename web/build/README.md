@@ -53,5 +53,10 @@ verdadero/falso—, respuesta y explicación por pregunta) y escribe
 4. Actualizar el conteo en el encabezado del examen si corresponde (la web toma la
    cantidad de forma dinámica, no hace falta tocarla).
 
+## Juego de bornes
+[`../bornes.html`](../bornes.html) es una página **estática a mano** (no pasa por `build.py`): esquemas SVG
+de relé, relé inversor, bobina (15-1-4) y circuito de encendido para completar con los bornes DIN, más un
+modo "Borne rápido". Los esquemas están en el array `EX` del script; los significados en `DESC`.
+
 ## Cambiar el diseño / la lógica del test
 Editar `template.html` (es HTML/CSS/JS con los placeholders) y volver a correr `build.py`.

@@ -1,6 +1,6 @@
 # 📝 Examen — Electricidad Automotriz (ITCA)
 
-> 581 preguntas (opción múltiple y verdadero/falso), en dos partes más el examen final. **1ª parte (1–323):** electricidad básica, encendido, arranque, alternador, bobinas y un simulacro de examen. **2ª parte (324–511, desde el header "2ª PARTE"):** súper quiz de sensores de inyección, el repaso de inyección (ex `Examen-Inyeccion-Nafta.md`) y el súper quiz 2 sobre señales, ECU, sistemas Bosch, combustible, actuadores de ralentí, catalizador, EGR y DIS. **Examen final (512–581, desde el header "EXAMEN FINAL"):** las preguntas del examen final integrador (Socrative). Debajo de cada respuesta hay una breve explicación (💡).
+> 791 preguntas (opción múltiple y verdadero/falso), en dos partes más el examen final. **1ª parte (1–323):** electricidad básica, encendido, arranque, alternador, bobinas y un simulacro de examen. **2ª parte (324–511, desde el header "2ª PARTE"):** súper quiz de sensores de inyección, el repaso de inyección (ex `Examen-Inyeccion-Nafta.md`) y el súper quiz 2 sobre señales, ECU, sistemas Bosch, combustible, actuadores de ralentí, catalizador, EGR y DIS. **Examen final (512–581, desde el header "EXAMEN FINAL"):** las preguntas del examen final integrador (Socrative). **Simulacros de repaso del 2º parcial (582–791, segundo header "2ª PARTE" al final):** ocho simulacros de inyección, encendido y diagnóstico. Debajo de cada respuesta hay una breve explicación (💡).
 
 ---
 
@@ -6830,3 +6830,2124 @@ d) Elevar el voltaje para generar la chispa en las bujías
 > 💡 La bobina es un transformador elevador: transforma los 12 V del primario en miles de volts en el secundario para que salte la chispa.
 
 ---
+
+# 🟩 2ª PARTE — Inyección electrónica nafta (simulacros de repaso)
+
+> 210 preguntas de ocho simulacros de repaso del segundo parcial (inyección, encendido, sensores, mezcla y diagnóstico), numeradas 582–791. Van después del examen final para no renumerar las anteriores, pero cuentan como 2ª parte.
+
+## Bloque 50 — Repaso 2º parcial · Simulacro 1: Inyección electrónica (582–601)
+
+**582. En un motor naftero convencional, ¿qué representa una relación estequiométrica de 14,7:1?**
+a) 14,7 gramos de combustible por cada gramo de aire.
+b) 14,7 gramos de aire por cada gramo de combustible.
+c) 14,7 litros de aire por cada litro de combustible.
+d) Una presión de combustible de 14,7 bar.
+
+**Respuesta: b) 14,7 gramos de aire por cada gramo de combustible.**
+
+> 💡 Es una relación de masas: aproximadamente 14,7 kg de aire por cada kg de nafta convencional, correspondiente a lambda = 1.
+
+**583. En un motor atmosférico con una presión ambiental de 100 kPa, el MAP indica 30 kPa en ralentí. ¿Qué debería ocurrir al abrir completamente la mariposa bajo carga?**
+a) La presión absoluta debería disminuir a 10 kPa.
+b) La presión debería mantenerse en 30 kPa.
+c) La presión debería superar necesariamente los 150 kPa.
+d) La presión absoluta debería aproximarse a 100 kPa.
+
+**Respuesta: d) La presión absoluta debería aproximarse a 100 kPa.**
+
+> 💡 Al abrir la mariposa disminuye la depresión del múltiple y la presión absoluta se aproxima a la atmosférica.
+
+**584. Un sensor ECT de tipo NTC se conecta a masa y la ECU tiene una resistencia pull-up a 5 V. ¿Qué sucede al aumentar la temperatura?**
+a) Disminuyen la resistencia del sensor y la tensión de señal.
+b) Aumentan la resistencia y la tensión de señal.
+c) Disminuye la resistencia y aumenta la tensión de señal.
+d) Aumenta la frecuencia de la señal.
+
+**Respuesta: a) Disminuyen la resistencia del sensor y la tensión de señal.**
+
+> 💡 Un NTC reduce su resistencia al calentarse. En este divisor resistivo también disminuye la tensión de señal.
+
+**585. ¿Qué característica tiene la señal de un CKP inductivo pasivo?**
+a) Es cuadrada y siempre tiene una amplitud de 5 V.
+b) Es una tensión continua proporcional a la temperatura.
+c) Es alterna y su amplitud depende, entre otros factores, del régimen de giro.
+d) Es una comunicación digital CAN.
+
+**Respuesta: c) Es alterna y su amplitud depende, entre otros factores, del régimen de giro.**
+
+> 💡 El captor genera tensión por variación del flujo magnético. La amplitud suele aumentar con las RPM.
+
+**586. ¿Qué información aporta el CMP que no puede determinar por sí solo un CKP convencional?**
+a) La presión del múltiple de admisión.
+b) La fase del ciclo de 720°, permitiendo distinguir compresión de escape.
+c) La velocidad instantánea del cigüeñal exclusivamente.
+d) El avance de encendido real de la bujía.
+
+**Respuesta: b) La fase del ciclo de 720°, permitiendo distinguir compresión de escape.**
+
+> 💡 El árbol de levas gira una vez cada dos vueltas del cigüeñal; permite identificar la fase del ciclo.
+
+**587. En un sistema multipunto convencional con comando por negativo, ¿cómo activa la ECU un inyector?**
+a) Varía permanentemente la alimentación de referencia de 5 V.
+b) Invierte la polaridad del inyector en cada ciclo.
+c) Lo alimenta mediante la señal del CKP.
+d) Conecta temporalmente a masa su terminal de comando.
+
+**Respuesta: d) Conecta temporalmente a masa su terminal de comando.**
+
+> 💡 Habitualmente el inyector recibe positivo desde un relé y un transistor de la ECU cierra el circuito hacia masa.
+
+**588. ¿Por qué un regulador de presión de combustible referenciado al vacío del múltiple reduce la presión manométrica de la rampa en ralentí?**
+a) Para mantener aproximadamente constante la diferencia de presión entre la rampa y el múltiple.
+b) Para aumentar la resistencia eléctrica del inyector.
+c) Para evitar que la bomba gire en ralentí.
+d) Para enriquecer la mezcla independientemente del tiempo de inyección.
+
+**Respuesta: a) Para mantener aproximadamente constante la diferencia de presión entre la rampa y el múltiple.**
+
+> 💡 El caudal del inyector depende de la presión diferencial. El regulador compensa las variaciones de presión del múltiple.
+
+**589. Una sonda de oxígeno convencional de zirconia, de banda estrecha y a temperatura de funcionamiento, entrega aproximadamente 0,85 V. ¿Qué indica?**
+a) Mezcla pobre.
+b) Mezcla exactamente estequiométrica en todos los casos.
+c) Mezcla rica.
+d) Una presión excesiva de escape.
+
+**Respuesta: c) Mezcla rica.**
+
+> 💡 Una sonda de banda estrecha suele indicar 0,8–0,9 V con mezcla rica y 0,1–0,2 V con mezcla pobre.
+
+**590. ¿Qué caracteriza al funcionamiento de la inyección en closed loop?**
+a) La ECU deja de controlar los inyectores.
+b) La ECU corrige la dosificación utilizando la realimentación de la sonda lambda.
+c) La presión de combustible se vuelve siempre constante respecto de la atmósfera.
+d) La ECU ignora las mediciones de los gases de escape.
+
+**Respuesta: b) La ECU corrige la dosificación utilizando la realimentación de la sonda lambda.**
+
+> 💡 La ECU emplea la realimentación de la sonda para corregir la dosificación y alcanzar la mezcla objetivo.
+
+**591. ¿Qué magnitud mide principalmente un sensor MAF de hilo o película caliente?**
+a) La presión absoluta del múltiple.
+b) El ángulo de apertura de la mariposa.
+c) La cantidad de oxígeno presente en el escape.
+d) El caudal másico de aire que ingresa al motor.
+
+**Respuesta: d) El caudal másico de aire que ingresa al motor.**
+
+> 💡 Mide la masa de aire por unidad de tiempo mediante el intercambio térmico con un elemento calefaccionado.
+
+**592. Un TPS potenciométrico tiene alimentación y masa correctas, pero su tensión presenta saltos bruscos al abrir lentamente la mariposa. ¿Qué sospecharías primero?**
+a) Desgaste de la pista resistiva o falso contacto en el sensor o su circuito de señal.
+b) Obstrucción del filtro de combustible.
+c) Exceso de presión en la rampa.
+d) Falla del catalizador.
+
+**Respuesta: a) Desgaste de la pista resistiva o falso contacto en el sensor o su circuito de señal.**
+
+> 💡 La señal debe variar progresivamente. Las discontinuidades sugieren desgaste o problemas de conexión.
+
+**593. En un motor con mariposa mecánica y actuador de ralentí paso a paso, ¿qué hace normalmente dicho actuador?**
+a) Modifica directamente el avance del árbol de levas.
+b) Regula la presión de combustible.
+c) Regula el paso de aire por un conducto de derivación de la mariposa.
+d) Modifica la tensión de alimentación del CKP.
+
+**Respuesta: c) Regula el paso de aire por un conducto de derivación de la mariposa.**
+
+> 💡 El actuador regula el aire que pasa por un bypass cuando la mariposa está cerrada o casi cerrada.
+
+**594. ¿En qué momento se genera normalmente la alta tensión necesaria para producir la chispa en una bobina de encendido inductiva?**
+a) Cuando comienza a circular corriente por el primario.
+b) Cuando se interrumpe rápidamente la corriente del primario.
+c) Cuando la corriente del primario permanece constante.
+d) Cuando se desconecta la sonda lambda.
+
+**Respuesta: b) Cuando se interrumpe rápidamente la corriente del primario.**
+
+> 💡 La interrupción de corriente provoca el rápido colapso del campo magnético e induce alta tensión en el secundario.
+
+**595. Si la ECU detecta detonación durante el funcionamiento del motor, ¿qué corrección aplica habitualmente?**
+a) Adelanta el encendido.
+b) Aumenta la tensión de batería.
+c) Desconecta permanentemente el CMP.
+d) Atrasa el avance de encendido.
+
+**Respuesta: d) Atrasa el avance de encendido.**
+
+> 💡 La ECU suele atrasar el encendido para reducir la tendencia a la detonación.
+
+**596. Un auto regula correctamente, pero pierde potencia al acelerar bajo carga. La presión de combustible es correcta en ralentí y cae al exigir el motor. ¿Qué verificarías?**
+a) El caudal de la bomba, las restricciones del circuito y la alimentación eléctrica de la bomba bajo carga.
+b) Únicamente la resistencia del sensor ECT.
+c) El funcionamiento del motor de arranque.
+d) La continuidad del calefactor de la sonda posterior al catalizador.
+
+**Respuesta: a) El caudal de la bomba, las restricciones del circuito y la alimentación eléctrica de la bomba bajo carga.**
+
+> 💡 Una bomba desgastada, un filtro obstruido o una caída de tensión pueden limitar el suministro cuando aumenta la demanda.
+
+**597. ¿Qué tres contaminantes trata principalmente un catalizador de tres vías?**
+a) Oxígeno, nitrógeno y vapor de agua.
+b) CO₂, oxígeno e hidrógeno.
+c) Monóxido de carbono, hidrocarburos sin quemar y óxidos de nitrógeno.
+d) Combustible líquido, aceite y partículas metálicas.
+
+**Respuesta: c) Monóxido de carbono, hidrocarburos sin quemar y óxidos de nitrógeno.**
+
+> 💡 Oxida CO y HC y reduce NOx; funciona especialmente bien cerca de la estequiometría.
+
+**598. ¿Cuál es la función del cánister de carbón activado?**
+a) Enfriar el combustible que retorna al tanque.
+b) Retener los vapores de combustible para introducirlos posteriormente en la admisión de manera controlada.
+c) Recircular los gases de escape.
+d) Aumentar la presión de la rampa.
+
+**Respuesta: b) Retener los vapores de combustible para introducirlos posteriormente en la admisión de manera controlada.**
+
+> 💡 El EVAP evita la liberación directa de vapores del tanque y los recupera mediante una válvula de purga.
+
+**599. Un motor presenta un STFT de +22 % en ralentí y de +3 % a 2500 RPM sin carga. ¿Cuál es una causa especialmente compatible con este comportamiento?**
+a) Un inyector que permanece abierto.
+b) Un exceso permanente de presión de combustible.
+c) Una purga EVAP bloqueada en posición cerrada.
+d) Una entrada de aire no medido por una fuga de vacío en la admisión.
+
+**Respuesta: d) Una entrada de aire no medido por una fuga de vacío en la admisión.**
+
+> 💡 La fuga representa una fracción mayor del caudal de aire en ralentí; al aumentar el caudal normal, su impacto relativo disminuye.
+
+**600. ¿Cuál es una diferencia fundamental entre la inyección indirecta multipunto y la inyección directa naftera?**
+a) La directa introduce combustible en la cámara de combustión y normalmente utiliza una etapa de alta presión.
+b) La indirecta siempre requiere mayor presión que la directa.
+c) La directa no necesita inyectores eléctricos.
+d) La indirecta no utiliza una unidad de control.
+
+**Respuesta: a) La directa introduce combustible en la cámara de combustión y normalmente utiliza una etapa de alta presión.**
+
+> 💡 La inyección directa introduce combustible en el cilindro y requiere normalmente presiones mucho mayores que la indirecta.
+
+**601. El motor de arranque gira normalmente, pero el motor no enciende. El escáner indica 0 RPM durante el arranque y no hay chispa ni pulsos de inyección. ¿Qué verificarías prioritariamente?**
+a) El estado del catalizador.
+b) La resistencia del motor paso a paso.
+c) La señal del CKP, su cableado y su rueda fónica.
+d) La válvula de purga del cánister.
+
+**Respuesta: c) La señal del CKP, su cableado y su rueda fónica.**
+
+> 💡 Sin información de régimen y posición, la ECU puede inhibir tanto la chispa como la inyección. Verificar antes de reemplazar.
+
+## Bloque 51 — Repaso 2º parcial · Simulacro 2: Inyección y encendido electrónico (602–631)
+
+**602. En una bobina de encendido convencional, ¿qué bobinado tiene mayor cantidad de espiras?**
+a) El primario.
+b) Ambos tienen la misma cantidad.
+c) El secundario.
+d) Depende del régimen del motor.
+
+**Respuesta: c) El secundario.**
+
+> 💡 El secundario tiene muchas más espiras de alambre fino. El primario tiene menos espiras y alambre más grueso.
+
+**603. Durante la circulación de corriente por el primario de la bobina, ¿dónde se almacena principalmente la energía?**
+a) En el campo magnético de la bobina.
+b) En el aislamiento del secundario.
+c) En la resistencia de la bujía.
+d) En el transistor de comando.
+
+**Respuesta: a) En el campo magnético de la bobina.**
+
+> 💡 La energía se almacena en el campo magnético: E = ½ × L × I², idealmente.
+
+**604. ¿Qué se denomina dwell en un sistema de encendido electrónico inductivo?**
+a) El tiempo de duración de la chispa.
+b) El avance de encendido expresado en grados.
+c) El intervalo entre dos inyecciones.
+d) El tiempo durante el cual se energiza el primario de la bobina.
+
+**Respuesta: d) El tiempo durante el cual se energiza el primario de la bobina.**
+
+> 💡 Es el tiempo de carga de la bobina. La ECU puede ajustarlo según la tensión y condiciones de funcionamiento.
+
+**605. ¿Qué fenómeno provoca la aparición de alta tensión en el secundario de la bobina?**
+a) La circulación constante de corriente por el primario.
+b) El rápido colapso del campo magnético al interrumpir la corriente del primario.
+c) El aumento de resistencia de la bujía por temperatura.
+d) La alimentación continua de 12 V al secundario.
+
+**Respuesta: b) El rápido colapso del campo magnético al interrumpir la corriente del primario.**
+
+> 💡 La rápida variación del flujo induce tensión en ambos bobinados, especialmente en el secundario.
+
+**606. ¿Qué puede ocurrir si se mantiene energizado el primario durante un tiempo excesivo, sin limitación de corriente?**
+a) Disminuye progresivamente la corriente hasta cero.
+b) Aumenta indefinidamente la energía útil de la chispa.
+c) Se produce calentamiento excesivo de la bobina y del transistor.
+d) Aumenta la resistencia de aislamiento del secundario.
+
+**Respuesta: c) Se produce calentamiento excesivo de la bobina y del transistor.**
+
+> 💡 Prolongar innecesariamente el dwell aumenta pérdidas térmicas y puede dañar la bobina o el transistor.
+
+**607. En un sistema DIS de chispa perdida, ¿en qué tiempos se encuentran los dos cilindros asociados a una misma bobina cuando se produce la chispa?**
+a) Uno en compresión y otro en escape.
+b) Ambos en compresión.
+c) Uno en admisión y otro en expansión.
+d) Ambos en escape.
+
+**Respuesta: a) Uno en compresión y otro en escape.**
+
+> 💡 Ambos pistones llegan al PMS, pero uno termina compresión y el otro escape. La segunda chispa es perdida.
+
+**608. ¿Qué caracteriza a un sistema de encendido COP (Coil On Plug)?**
+a) Una bobina única con distribuidor mecánico.
+b) Una bobina cada dos cilindros necesariamente.
+c) Un condensador conectado directamente a cada bujía.
+d) Una bobina individual montada directamente sobre cada bujía.
+
+**Respuesta: d) Una bobina individual montada directamente sobre cada bujía.**
+
+> 💡 COP permite el control individual y elimina los cables largos de alta tensión.
+
+**609. ¿Por qué generalmente se necesita iniciar la combustión antes de que el pistón alcance el PMS de compresión?**
+a) Porque la bujía no puede producir chispa en el PMS.
+b) Porque la combustión requiere tiempo y se busca alcanzar la máxima presión después del PMS.
+c) Porque el inyector debe permanecer abierto durante el escape.
+d) Porque la presión del cilindro debe ser máxima antes del PMS.
+
+**Respuesta: b) Porque la combustión requiere tiempo y se busca alcanzar la máxima presión después del PMS.**
+
+> 💡 La llama necesita tiempo para propagarse. Se busca aprovechar la presión durante la expansión.
+
+**610. Si aumenta excesivamente la separación entre los electrodos de una bujía, ¿qué sucede normalmente?**
+a) Aumenta la tensión necesaria para iniciar la chispa.
+b) Disminuye la tensión necesaria para iniciar la chispa.
+c) Aumenta automáticamente la corriente del primario.
+d) No cambia ninguna característica eléctrica.
+
+**Respuesta: a) Aumenta la tensión necesaria para iniciar la chispa.**
+
+> 💡 Una separación mayor suele exigir más tensión de ruptura y puede provocar fallas de encendido.
+
+**611. ¿Qué tipo de elemento utiliza habitualmente el sensor de detonación o knock sensor?**
+a) Un termistor NTC.
+b) Un potenciómetro lineal.
+c) Un elemento piezoeléctrico.
+d) Un sensor óptico.
+
+**Respuesta: c) Un elemento piezoeléctrico.**
+
+> 💡 El elemento piezoeléctrico transforma las vibraciones del motor en señales eléctricas.
+
+**612. ¿Qué diferencia generalmente a un sensor Hall digital de un captor inductivo pasivo?**
+a) El Hall solo funciona a altas revoluciones.
+b) El Hall requiere alimentación y normalmente entrega una señal digital.
+c) El inductivo requiere siempre alimentación de 5 V.
+d) El Hall genera exclusivamente tensión alterna senoidal.
+
+**Respuesta: b) El Hall requiere alimentación y normalmente entrega una señal digital.**
+
+> 💡 El Hall digital requiere alimentación y suele entregar pulsos cuadrados; el inductivo pasivo genera tensión alterna.
+
+**613. Manteniendo constantes la mezcla y la separación de electrodos, ¿cómo influye generalmente el aumento de presión dentro del cilindro sobre la tensión necesaria para producir la chispa?**
+a) La reduce proporcionalmente.
+b) No tiene influencia.
+c) La limita a 12 V.
+d) La aumenta.
+
+**Respuesta: d) La aumenta.**
+
+> 💡 Una presión mayor suele exigir más tensión de ruptura. Una bobina debilitada puede fallar bajo carga.
+
+**614. ¿Qué distingue a la inyección multipunto secuencial?**
+a) Todos los inyectores se activan simultáneamente.
+b) Cada inyector se comanda individualmente y de manera sincronizada con la fase del motor.
+c) Solo existe un inyector ubicado antes de la mariposa.
+d) Los inyectores funcionan continuamente.
+
+**Respuesta: b) Cada inyector se comanda individualmente y de manera sincronizada con la fase del motor.**
+
+> 💡 La ECU identifica la fase de cada cilindro y controla individualmente el momento de inyección.
+
+**615. Un inyector de alta impedancia tiene una resistencia de 12 Ω y recibe 12 V. Despreciando los transitorios inductivos y otras caídas de tensión, ¿cuál sería su corriente en régimen permanente?**
+a) 1 A.
+b) 0,1 A.
+c) 12 A.
+d) 144 A.
+
+**Respuesta: a) 1 A.**
+
+> 💡 I = V/R = 12/12 = 1 A. La inductancia determina la evolución de la corriente durante la activación.
+
+**616. Un regulador mantiene 3 bar de presión diferencial entre rampa y múltiple. Si el múltiple está a −0,6 bar respecto de la atmósfera, ¿qué presión debería medir un manómetro en la rampa?**
+a) 3,6 bar.
+b) 3 bar.
+c) 0,6 bar.
+d) 2,4 bar.
+
+**Respuesta: d) 2,4 bar.**
+
+> 💡 Presión de rampa = presión del múltiple + diferencial = −0,6 + 3 = 2,4 bar manométricos.
+
+**617. En un motor naftero de inyección directa, ¿cómo se obtiene habitualmente la alta presión necesaria para inyectar dentro del cilindro?**
+a) Exclusivamente mediante el vacío del múltiple.
+b) Mediante el regulador de ralentí.
+c) Mediante una bomba de alta presión, habitualmente accionada mecánicamente, alimentada por una etapa de baja presión.
+d) Mediante el sensor MAP.
+
+**Respuesta: c) Mediante una bomba de alta presión, habitualmente accionada mecánicamente, alimentada por una etapa de baja presión.**
+
+> 💡 GDI suele tener una bomba eléctrica de baja presión y otra mecánica de alta presión que alimenta la rampa.
+
+**618. Un ECT NTC utiliza una resistencia pull-up interna a 5 V en la ECU. Si se interrumpe el cable del sensor, ¿qué detectará inicialmente la entrada de la ECU?**
+a) Aproximadamente 0 V.
+b) Aproximadamente 5 V, equivalente a una temperatura extremadamente baja o fuera de rango.
+c) Una señal alterna de 12 V.
+d) Una temperatura extremadamente alta debido a baja resistencia.
+
+**Respuesta: b) Aproximadamente 5 V, equivalente a una temperatura extremadamente baja o fuera de rango.**
+
+> 💡 El circuito abierto deja que la resistencia pull-up lleve la señal hacia 5 V. La ECU puede detectar la falla y usar un valor sustituto.
+
+**619. Con contacto puesto y motor detenido, ¿qué presión debería indicar normalmente el sensor MAP después de que se igualen las presiones?**
+a) La presión atmosférica del lugar.
+b) 0 kPa absolutos.
+c) 30 kPa independientemente de la altitud.
+d) El doble de la presión atmosférica.
+
+**Respuesta: a) La presión atmosférica del lugar.**
+
+> 💡 Sin bombeo del motor, la presión del múltiple se iguala con la ambiental.
+
+**620. Una sonda de zirconia de banda estrecha, caliente y funcionando correctamente, indica aproximadamente 0,1 V. ¿Qué corrección debería intentar la ECU en lazo cerrado si persiste esta condición?**
+a) Reducir el tiempo de inyección.
+b) Aumentar la separación entre electrodos.
+c) Reducir la tensión de referencia de los sensores.
+d) Aumentar el aporte de combustible.
+
+**Respuesta: d) Aumentar el aporte de combustible.**
+
+> 💡 La señal baja indica exceso de oxígeno residual; la ECU intenta enriquecer la mezcla.
+
+**621. ¿Por qué una mariposa electrónica suele disponer de dos señales de posición?**
+a) Para duplicar el caudal de aire.
+b) Para medir directamente la presión de combustible.
+c) Para comprobar la coherencia de las señales y detectar fallas de seguridad.
+d) Para controlar dos inyectores simultáneamente.
+
+**Respuesta: c) Para comprobar la coherencia de las señales y detectar fallas de seguridad.**
+
+> 💡 La redundancia permite detectar discrepancias. Las señales pueden tener pendientes diferentes o inversas según el diseño.
+
+**622. En un sistema speed-density sin MAF, ¿qué parámetros utiliza principalmente la ECU para estimar la masa de aire admitida?**
+a) Únicamente el TPS y la tensión de batería.
+b) Presión del múltiple, temperatura del aire, RPM y un modelo de eficiencia volumétrica.
+c) Presión de aceite y temperatura del refrigerante exclusivamente.
+d) Tensión de la sonda lambda y resistencia de los inyectores.
+
+**Respuesta: b) Presión del múltiple, temperatura del aire, RPM y un modelo de eficiencia volumétrica.**
+
+> 💡 El método estima la masa de aire usando presión absoluta, temperatura, régimen y un modelo de llenado.
+
+**623. Con el motor caliente, la mariposa cerrada y el vehículo desacelerando en cambio a 3000 RPM, ¿qué estrategia puede aplicar la ECU?**
+a) Cortar temporalmente la inyección de combustible.
+b) Mantener todos los inyectores abiertos.
+c) Desconectar el sensor CKP.
+d) Aumentar al máximo el enriquecimiento.
+
+**Respuesta: a) Cortar temporalmente la inyección de combustible.**
+
+> 💡 El corte de inyección en desaceleración reduce consumo y emisiones hasta que se restablecen las condiciones correspondientes.
+
+**624. Un motor tiene STFT de +25 % en ralentí y de +2 % a 2500 RPM sin carga. ¿Qué falla resulta especialmente compatible con estas mediciones?**
+a) Un regulador que produce exceso de presión.
+b) Un inyector que pierde combustible permanentemente.
+c) Una entrada de aire no medido por una fuga de vacío.
+d) Una sonda lambda que indica mezcla rica permanentemente.
+
+**Respuesta: c) Una entrada de aire no medido por una fuga de vacío.**
+
+> 💡 El aire no medido tiene mayor impacto relativo en ralentí. STFT positivo significa que la ECU agrega combustible.
+
+**625. Durante el funcionamiento de una bomba de combustible medís 2 V entre su terminal negativo y el borne negativo de la batería. ¿Qué indica principalmente?**
+a) Que la bomba está recibiendo una alimentación perfecta.
+b) Que la batería tiene solamente 2 V.
+c) Que la presión de combustible es de 2 bar.
+d) Que existe una caída de tensión excesiva en el circuito de masa.
+
+**Respuesta: d) Que existe una caída de tensión excesiva en el circuito de masa.**
+
+> 💡 Dos voltios en el retorno son excesivos; revisar conexiones, terminales y masa bajo carga.
+
+**626. Al observar un CKP inductivo asociado a una rueda fónica 60-2, aparece periódicamente un intervalo mayor entre pulsos. ¿Qué representa normalmente?**
+a) La referencia angular producida por los dos dientes faltantes.
+b) Un cortocircuito del inyector.
+c) Una pérdida de alimentación de 5 V.
+d) Una falla obligatoria del captor.
+
+**Respuesta: a) La referencia angular producida por los dos dientes faltantes.**
+
+> 💡 La rueda tiene 60 posiciones nominales y 58 dientes físicos; los faltantes sirven de referencia angular.
+
+**627. Con una lámpara noid verificás que el conector de un inyector recibe pulsos durante el arranque. ¿Qué podés concluir?**
+a) Que el inyector pulveriza perfectamente.
+b) Que existe comando eléctrico detectable, pero todavía no está comprobado el funcionamiento hidráulico del inyector.
+c) Que la presión de combustible es necesariamente correcta.
+d) Que el cilindro tiene buena compresión.
+
+**Respuesta: b) Que existe comando eléctrico detectable, pero todavía no está comprobado el funcionamiento hidráulico del inyector.**
+
+> 💡 La lámpara detecta pulsos, pero no verifica caudal, pulverización, movimiento de aguja ni funcionamiento bajo carga real.
+
+**628. Un cilindro recibe aire y combustible, pero no produce chispa. ¿Por qué la sonda lambda podría indicar una condición pobre?**
+a) Porque el inyector necesariamente está tapado.
+b) Porque la temperatura del refrigerante disminuye.
+c) Porque llega oxígeno sin consumir al escape.
+d) Porque la bobina modifica la alimentación de la sonda.
+
+**Respuesta: c) Porque llega oxígeno sin consumir al escape.**
+
+> 💡 La sonda detecta oxígeno residual, no combustible sin quemar directamente. Un misfire puede enviar oxígeno e hidrocarburos al escape.
+
+**629. Al apagar el motor, la presión de la rampa cae rápidamente. ¿Qué conclusión es técnicamente correcta?**
+a) La bomba necesariamente está quemada.
+b) El MAP está defectuoso.
+c) El catalizador está obstruido.
+d) Existe una posible pérdida de presión por un inyector, la válvula antirretorno, el regulador u otra fuga; hay que aislar la causa.
+
+**Respuesta: d) Existe una posible pérdida de presión por un inyector, la válvula antirretorno, el regulador u otra fuga; hay que aislar la causa.**
+
+> 💡 La prueba detecta una pérdida, pero no identifica por sí sola el componente responsable.
+
+**630. El escáner registra el código P0302. ¿Qué significa?**
+a) Falla del sensor de temperatura número 2.
+b) Falla de combustión detectada en el cilindro 2.
+c) Circuito abierto de la segunda sonda lambda.
+d) Falla confirmada de la bobina número 2.
+
+**Respuesta: b) Falla de combustión detectada en el cilindro 2.**
+
+> 💡 P0302 indica misfire del cilindro 2; no identifica si la causa es eléctrica, hidráulica o mecánica.
+
+**631. En una bobina inductiva con comando por negativo, medís la corriente del primario mediante una pinza amperométrica. ¿Qué comportamiento esperás durante un ciclo normal?**
+a) La corriente aumenta durante el dwell y cae rápidamente al interrumpirse el comando.
+b) La corriente permanece constante durante todo el ciclo.
+c) La corriente aumenta únicamente después de producirse la chispa.
+d) La corriente tiene siempre forma senoidal y alterna su polaridad.
+
+**Respuesta: a) La corriente aumenta durante el dwell y cae rápidamente al interrumpirse el comando.**
+
+> 💡 Durante la carga se observa una rampa de corriente. Al abrirse el transistor cae rápidamente y se induce alta tensión.
+
+## Bloque 52 — Repaso 2º parcial · Simulacro 3: Electricidad, encendido, inyección y diagnóstico (632–651)
+
+**632. ¿Cómo se comparan normalmente las resistencias eléctricas de los bobinados de una bobina de encendido convencional?**
+a) El primario tiene mayor resistencia que el secundario.
+b) El secundario tiene mayor resistencia que el primario.
+c) Ambos tienen aproximadamente la misma resistencia.
+d) El secundario tiene resistencia prácticamente nula.
+
+**Respuesta: b) El secundario tiene mayor resistencia que el primario.**
+
+> 💡 El secundario tiene muchas espiras de alambre fino, por lo que normalmente presenta una resistencia mucho mayor.
+
+**633. ¿Qué función cumple el transistor de potencia en un encendido electrónico inductivo con comando por negativo?**
+a) Rectificar la tensión del secundario.
+b) Regular la resistencia interna de la bujía.
+c) Alimentar directamente el secundario con alta tensión.
+d) Establecer e interrumpir la corriente del primario.
+
+**Respuesta: d) Establecer e interrumpir la corriente del primario.**
+
+> 💡 Actúa como interruptor electrónico y controla la carga y descarga magnética de la bobina.
+
+**634. En un encendido convencional con platinos, ¿cuál es una función principal del condensador conectado en paralelo con ellos?**
+a) Reducir el arco eléctrico al abrirse los platinos.
+b) Mantener constante la corriente primaria después de abrirlos.
+c) Limitar la corriente primaria durante todo el dwell.
+d) Distribuir la alta tensión entre los cilindros.
+
+**Respuesta: a) Reducir el arco eléctrico al abrirse los platinos.**
+
+> 💡 Limita el arco entre contactos y favorece una interrupción rápida de la corriente primaria.
+
+**635. ¿Qué significa que una bujía sea de grado térmico frío?**
+a) Produce una chispa de menor tensión.
+b) Necesita un dwell más corto.
+c) Disipa más rápidamente el calor hacia la tapa de cilindros.
+d) Tiene necesariamente menor separación entre electrodos.
+
+**Respuesta: c) Disipa más rápidamente el calor hacia la tapa de cilindros.**
+
+> 💡 Una bujía fría transfiere más fácilmente el calor y mantiene su extremo de trabajo a menor temperatura.
+
+**636. En un motor de cuatro cilindros y cuatro tiempos, con encendidos uniformemente espaciados, ¿cada cuántos grados de giro del cigüeñal comienza un tiempo de combustión?**
+a) 90°.
+b) 180°.
+c) 360°.
+d) 720°.
+
+**Respuesta: b) 180°.**
+
+> 💡 El ciclo de cada cilindro dura 720°, pero hay cuatro combustiones espaciadas dentro de ese ciclo: 720°/4 = 180°.
+
+**637. En una bobina convencional cuyo primario recibe 12 V y es comandado por negativo, ¿qué tensión debería observarse en el terminal de comando mientras el transistor está conduciendo correctamente?**
+a) Aproximadamente 0 V.
+b) Aproximadamente 12 V.
+c) Aproximadamente 300 V.
+d) Aproximadamente 5 V.
+
+**Respuesta: a) Aproximadamente 0 V.**
+
+> 💡 El transistor conecta el terminal de comando a masa. Al abrirlo aparece un transitorio de alta tensión.
+
+**638. En un motor con distribuidor y cápsula de avance por vacío convencional, ¿qué suele suceder con el avance por vacío al circular con carga parcial y suficiente depresión?**
+a) Se elimina completamente el avance.
+b) Se modifica el orden de encendido.
+c) Se modifica únicamente el dwell.
+d) Se añade avance al encendido.
+
+**Respuesta: d) Se añade avance al encendido.**
+
+> 💡 A carga parcial, la cápsula suele añadir avance debido a las características de combustión de la mezcla. No modifica el dwell ni el orden de encendido.
+
+**639. ¿Qué caracteriza a un sistema de inyección monopunto?**
+a) Un inyector de alta presión por cilindro.
+b) Un inyector individual en cada conducto de admisión.
+c) Un inyector central que alimenta a los distintos cilindros.
+d) Un inyector por cilindro con pulverización continua.
+
+**Respuesta: c) Un inyector central que alimenta a los distintos cilindros.**
+
+> 💡 El inyector central suele estar situado en el cuerpo de mariposa.
+
+**640. ¿Por qué la ECU de inyección suele compensar el tiempo de apertura del inyector según la tensión de batería?**
+a) Porque la tensión influye en el retardo de actuación electromagnética del inyector.
+b) Porque la tensión modifica directamente la densidad del aire.
+c) Porque la resistencia del bobinado es proporcional a la tensión aplicada.
+d) Porque el ancho de pulso determina la relación de espiras.
+
+**Respuesta: a) Porque la tensión influye en el retardo de actuación electromagnética del inyector.**
+
+> 💡 Con menor tensión la corriente aumenta más lentamente y puede demorarse la apertura. La ECU compensa ese retardo.
+
+**641. ¿Por qué muchas ECU activan la bomba eléctrica de combustible durante unos segundos al poner el contacto, antes de arrancar?**
+a) Para medir la compresión de los cilindros.
+b) Para calentar directamente los inyectores.
+c) Para sincronizar el sensor CMP.
+d) Para presurizar el circuito de combustible antes del arranque.
+
+**Respuesta: d) Para presurizar el circuito de combustible antes del arranque.**
+
+> 💡 El cebado permite disponer de presión cuando comienza el arranque.
+
+**642. ¿Cuál es la finalidad principal de la válvula EGR en un motor que dispone de este sistema?**
+a) Reducir los vapores de combustible del tanque.
+b) Reducir la formación de NOx mediante la recirculación de gases de escape.
+c) Aumentar la presión de la rampa de combustible.
+d) Oxidar el monóxido de carbono después de la combustión.
+
+**Respuesta: b) Reducir la formación de NOx mediante la recirculación de gases de escape.**
+
+> 💡 La recirculación reduce las temperaturas máximas de combustión y la formación de NOx.
+
+**643. En un sistema OBD-II con sondas lambda antes y después del catalizador, ¿cuál es una finalidad principal de la sonda posterior?**
+a) Determinar el régimen de giro del motor.
+b) Medir la presión absoluta de escape.
+c) Supervisar la eficiencia del catalizador.
+d) Medir directamente la concentración de hidrocarburos.
+
+**Respuesta: c) Supervisar la eficiencia del catalizador.**
+
+> 💡 La ECU compara el comportamiento de las sondas para evaluar la capacidad de almacenamiento de oxígeno del catalizador.
+
+**644. ¿Qué ventaja tiene una sonda lambda de banda ancha respecto de una sonda convencional de banda estrecha?**
+a) Mide directamente la presión de combustible.
+b) Permite determinar la riqueza de mezcla en un rango más amplio de valores lambda.
+c) No necesita alcanzar una temperatura de funcionamiento.
+d) Mide directamente la cantidad de combustible inyectado.
+
+**Respuesta: b) Permite determinar la riqueza de mezcla en un rango más amplio de valores lambda.**
+
+> 💡 La celda de bombeo y su controlador permiten estimar lambda lejos de la estequiometría.
+
+**645. En un motor atmosférico con sistema speed-density, si aumenta la temperatura del aire admitido y permanecen constantes la presión, las RPM y el llenado volumétrico, ¿qué sucede con la masa de aire admitida?**
+a) Aumenta debido a la mayor temperatura.
+b) Permanece constante porque no cambian las RPM.
+c) Se duplica al aumentar la temperatura.
+d) Disminuye debido a la menor densidad del aire.
+
+**Respuesta: d) Disminuye debido a la menor densidad del aire.**
+
+> 💡 A igual presión y volumen, el aire más caliente contiene menos masa: ρ = p/(R × T), con T absoluta.
+
+**646. Tres sensores comparten una referencia de 5 V. Uno presenta un cortocircuito interno entre referencia y masa, y la alimentación común cae casi a 0 V. ¿Qué puede observarse en el diagnóstico?**
+a) Varios códigos de falla de sensores simultáneamente.
+b) Únicamente una falla del sensor cortocircuitado.
+c) Una tensión de referencia de 12 V en los restantes sensores.
+d) Las señales de los otros sensores permanecen necesariamente normales.
+
+**Respuesta: a) Varios códigos de falla de sensores simultáneamente.**
+
+> 💡 Una falla en una alimentación compartida puede afectar simultáneamente a varios sensores.
+
+**647. En un relé automotor convencional de cuatro terminales, con numeración DIN 30, 85, 86 y 87, ¿qué terminales corresponden a la bobina de accionamiento?**
+a) 30 y 87.
+b) 30 y 85.
+c) 85 y 86.
+d) 86 y 87.
+
+**Respuesta: c) 85 y 86.**
+
+> 💡 85 y 86 son la bobina. 30 y 87 corresponden al contacto de potencia normalmente abierto.
+
+**648. Una electroválvula recibe una señal PWM de 100 Hz. Cada período permanece activada durante 3 ms. ¿Cuál es su ciclo de trabajo?**
+a) 3 %.
+b) 30 %.
+c) 70 %.
+d) 33,3 %.
+
+**Respuesta: b) 30 %.**
+
+> 💡 T = 1/100 Hz = 10 ms. Duty cycle = tiempo activo / período × 100 = 3/10 × 100 = 30 %. El tiempo inactivo es 7 ms.
+
+**649. Durante una prueba de compresión relativa con pinza amperométrica en el motor de arranque, uno de los picos periódicos de corriente es claramente menor que los restantes. ¿Qué puede indicar?**
+a) Mayor compresión en ese cilindro.
+b) Exceso de presión de combustible en la rampa.
+c) Una falla confirmada de la bujía de ese cilindro.
+d) Menor compresión relativa en uno de los cilindros.
+
+**Respuesta: d) Menor compresión relativa en uno de los cilindros.**
+
+> 💡 Una compresión inferior suele requerir menos esfuerzo del motor de arranque y producir un pico de corriente menor.
+
+**650. Un motor caliente presenta STFT de −24 % tanto en ralentí como a 2500 RPM, en lazo cerrado. ¿Cuál de estas fallas es compatible con esa corrección?**
+a) Presión de combustible excesiva que enriquece la mezcla.
+b) Un filtro de combustible obstruido que reduce el caudal.
+c) Una fuga de admisión que introduce aire no medido.
+d) Una bomba desgastada que no alcanza la presión requerida.
+
+**Respuesta: a) Presión de combustible excesiva que enriquece la mezcla.**
+
+> 💡 STFT negativo significa que la ECU retira combustible. Una presión excesiva puede enriquecer la mezcla. Una bomba débil normalmente produce el efecto contrario: corrección positiva.
+
+**651. ¿Por qué una ECU puede permitir que un motor continúe funcionando cuando detecta una falla de determinados sensores no críticos?**
+a) Porque elimina permanentemente todos los códigos de falla.
+b) Porque todos los sensores son eléctricamente intercambiables.
+c) Porque utiliza valores sustitutos o estimaciones mediante una estrategia de emergencia.
+d) Porque pasa automáticamente a una inyección completamente mecánica.
+
+**Respuesta: c) Porque utiliza valores sustitutos o estimaciones mediante una estrategia de emergencia.**
+
+> 💡 Puede mantener un funcionamiento limitado usando valores de reemplazo o estimaciones cuando dispone de información suficiente.
+
+## Bloque 53 — Repaso 2º parcial · Simulacro 4: Encendido, inyección, electricidad y diagnóstico (652–681)
+
+**652. En un motor de seis cilindros y cuatro tiempos, con encendidos uniformemente espaciados, ¿cuántos grados gira el cigüeñal entre encendidos consecutivos de distintos cilindros?**
+a) 60°
+b) 120°
+c) 180°
+d) 360°
+
+**Respuesta: b) 120°**
+
+> 💡 El ciclo completo abarca 720°. El intervalo entre encendidos es 720° / 6 = 120°.
+
+**653. En un distribuidor con avance por vacío convencional, al pasar de carga parcial a plena carga y disminuir considerablemente la depresión de admisión, ¿qué sucede con la contribución del avance por vacío?**
+a) Aumenta hasta su máximo.
+b) Se transforma en dwell.
+c) Disminuye o desaparece.
+d) Cambia el orden de encendido.
+
+**Respuesta: c) Disminuye o desaparece.**
+
+> 💡 Al disminuir la depresión, la cápsula aporta menos avance. El avance total también depende del avance inicial y centrífugo.
+
+**654. Una válvula recibe PWM de 200 Hz y permanece activada 2 ms por período. ¿Cuál es el duty cycle?**
+a) 20 %
+b) 25 %
+c) 50 %
+d) 40 %
+
+**Respuesta: d) 40 %**
+
+> 💡 T = 1/200 s = 5 ms. Duty = 2/5 × 100 = 40 %.
+
+**655. Con el motor caliente y en lazo cerrado, observás LTFT de +18 % y STFT cercano a 0 %. ¿Qué interpretación es la más adecuada?**
+a) La ECU aprendió a agregar combustible de forma sostenida.
+b) La ECU nunca corrigió la mezcla.
+c) La ECU aprendió a retirar combustible.
+d) El STFT en cero demuestra que no existe ninguna falla.
+
+**Respuesta: a) La ECU aprendió a agregar combustible de forma sostenida.**
+
+> 💡 LTFT positivo representa una corrección aprendida de enriquecimiento. Un STFT cercano a cero puede significar que la adaptación de largo plazo ya compensa la desviación.
+
+**656. En ralentí caliente, la ECU ordena cerrar la purga EVAP, pero la válvula deja pasar vapores abundantes de combustible hacia la admisión. ¿Qué tendencia de STFT sería esperable si la mezcla se enriquece?**
+a) Positiva, porque la ECU agrega combustible.
+b) Negativa, porque la ECU reduce combustible.
+c) Siempre cero, porque la purga no afecta la mezcla.
+d) Positiva, porque aumenta la presión de la rampa.
+
+**Respuesta: b) Negativa, porque la ECU reduce combustible.**
+
+> 💡 Los vapores aportan combustible adicional. Si la realimentación detecta mezcla rica, la ECU reduce el aporte de los inyectores mediante una corrección negativa.
+
+**657. ¿Qué permite comprobar una lámpara estroboscópica convencional, utilizando las marcas de referencia del cigüeñal?**
+a) La resistencia del secundario.
+b) El caudal del inyector.
+c) El avance de encendido respecto del PMS.
+d) La presión máxima de compresión.
+
+**Respuesta: c) El avance de encendido respecto del PMS.**
+
+> 💡 Los destellos sincronizados con la chispa hacen que las marcas parezcan inmóviles y permiten observar el ángulo de encendido respecto del PMS.
+
+**658. ¿Qué variable acciona directamente el mecanismo de avance centrífugo de un distribuidor mecánico?**
+a) La temperatura del refrigerante.
+b) La presión de combustible.
+c) La tensión de batería.
+d) El régimen de giro del distribuidor.
+
+**Respuesta: d) El régimen de giro del distribuidor.**
+
+> 💡 Las masas centrífugas se desplazan al aumentar la velocidad de giro y modifican el avance según el diseño de resortes y topes.
+
+**659. En un sistema CDI (encendido por descarga capacitiva), ¿dónde se almacena principalmente la energía antes de disparar la chispa?**
+a) En un condensador cargado.
+b) En el campo magnético del primario durante un dwell prolongado.
+c) En la resistencia de la bujía.
+d) En el captor de posición.
+
+**Respuesta: a) En un condensador cargado.**
+
+> 💡 El CDI carga un condensador y lo descarga a través del primario de una bobina de encendido para generar alta tensión.
+
+**660. ¿Cuál es la finalidad principal de la resistencia incorporada en muchas bujías de encendido?**
+a) Aumentar la compresión del cilindro.
+b) Regular el grado térmico de la bujía.
+c) Reducir interferencias electromagnéticas generadas por la chispa.
+d) Modificar el avance mecánico.
+
+**Respuesta: c) Reducir interferencias electromagnéticas generadas por la chispa.**
+
+> 💡 La resistencia amortigua oscilaciones de alta frecuencia y reduce interferencias radioeléctricas que pueden afectar equipos electrónicos.
+
+**661. Un motor presenta fallas de encendido en días húmedos. Se observan marcas carbonizadas en el exterior del aislador de una bujía. ¿Qué hipótesis es especialmente compatible?**
+a) Un inyector con caudal reducido.
+b) Una fuga de alta tensión por la superficie del aislador.
+c) Un avance centrífugo excesivo.
+d) Una presión de combustible demasiado baja.
+
+**Respuesta: b) Una fuga de alta tensión por la superficie del aislador.**
+
+> 💡 Las marcas carbonizadas pueden indicar caminos conductores superficiales por donde escapa la alta tensión, en lugar de producirse la chispa entre electrodos.
+
+**662. Un motor de cuatro tiempos gira a 3000 RPM y utiliza una bobina COP por cilindro, con una chispa por ciclo. ¿Cada cuánto se produce una chispa en la misma bobina?**
+a) 10 ms
+b) 20 ms
+c) 30 ms
+d) 40 ms
+
+**Respuesta: d) 40 ms**
+
+> 💡 3000 RPM = 50 vueltas/s. Cada vuelta dura 20 ms y cada ciclo de cuatro tiempos dura dos vueltas: 40 ms.
+
+**663. Con alimentación correcta y transistor apagado, después de finalizar el transitorio de la chispa, ¿qué tensión esperás en el terminal de comando por negativo de un primario continuo conectado a +12 V?**
+a) Aproximadamente 12 V.
+b) Aproximadamente 0 V.
+c) Aproximadamente −12 V.
+d) Aproximadamente 5 V.
+
+**Respuesta: a) Aproximadamente 12 V.**
+
+> 💡 Al abrirse el transistor no circula corriente sostenida por el primario, por lo que el terminal de comando queda aproximadamente al potencial de alimentación.
+
+**664. ¿Por qué algunos inyectores de baja impedancia utilizan una etapa de comando peak and hold?**
+a) Para mantener la corriente máxima durante toda la apertura.
+b) Para invertir la polaridad al cerrar el inyector.
+c) Para aplicar una corriente inicial alta y reducirla durante el mantenimiento.
+d) Para eliminar la necesidad de un transistor de potencia.
+
+**Respuesta: c) Para aplicar una corriente inicial alta y reducirla durante el mantenimiento.**
+
+> 💡 Una corriente inicial elevada acelera la apertura; una corriente menor mantiene la aguja abierta y limita el calentamiento.
+
+**665. En una prueba de balance, se activan individualmente los inyectores con el mismo pulso y la misma presión inicial. Uno produce una caída de presión notablemente menor. ¿Qué sugiere?**
+a) Que ese inyector entrega más combustible.
+b) Que ese inyector podría entregar menos combustible.
+c) Que la presión inicial necesariamente era excesiva.
+d) Que la bobina de encendido de ese cilindro está defectuosa.
+
+**Respuesta: b) Que ese inyector podría entregar menos combustible.**
+
+> 💡 Bajo condiciones equivalentes, una caída menor de presión sugiere un volumen de combustible descargado menor. Hay que confirmar la causa eléctrica o hidráulica.
+
+**666. En un modelo simplificado, la ECU ordena 4 ms de pulso de inyección y el tiempo muerto equivalente es 0,8 ms. ¿Cuál es el tiempo efectivo de dosificación?**
+a) 0,8 ms
+b) 4,8 ms
+c) 4 ms
+d) 3,2 ms
+
+**Respuesta: d) 3,2 ms**
+
+> 💡 En el modelo indicado, tiempo efectivo = 4 − 0,8 = 3,2 ms.
+
+**667. En un sistema convencional con relé de bomba controlado por ECU, ¿qué suele ocurrir si el motor se detiene inesperadamente, el contacto sigue puesto y se pierde la señal de régimen?**
+a) La ECU interrumpe la alimentación de la bomba tras detectar la detención.
+b) La ECU deja la bomba funcionando indefinidamente.
+c) La ECU eleva la presión de combustible al máximo.
+d) La ECU invierte el sentido de giro de la bomba.
+
+**Respuesta: a) La ECU interrumpe la alimentación de la bomba tras detectar la detención.**
+
+> 💡 La ECU suele desactivar la bomba cuando no detecta giro, para evitar seguir suministrando combustible con el motor detenido.
+
+**668. Para una nafta cuya relación estequiométrica es 14,7:1, un motor funciona con una relación aire/combustible de 12,5:1. ¿Qué valor aproximado tiene lambda?**
+a) 1,18
+b) 1,00
+c) 0,85
+d) 0,50
+
+**Respuesta: c) 0,85**
+
+> 💡 Lambda = AFR real / AFR estequiométrica = 12,5 / 14,7 ≈ 0,85. Es una mezcla rica.
+
+**669. ¿Por qué un motor naftero de inyección indirecta suele necesitar enriquecimiento adicional durante el arranque en frío?**
+a) Porque aumenta la tensión de batería durante el arranque.
+b) Porque parte del combustible se condensa en superficies frías y se vaporiza con dificultad.
+c) Porque la presión atmosférica disminuye automáticamente.
+d) Porque el catalizador ya está a su temperatura de trabajo.
+
+**Respuesta: b) Porque parte del combustible se condensa en superficies frías y se vaporiza con dificultad.**
+
+> 💡 Con paredes frías, una parte del combustible queda como película líquida y se reduce la fracción disponible para formar una mezcla inflamable.
+
+**670. ¿Qué variable mide el sensor IAT?**
+a) La temperatura del refrigerante.
+b) La temperatura del aceite.
+c) La temperatura de los gases de escape.
+d) La temperatura del aire de admisión.
+
+**Respuesta: d) La temperatura del aire de admisión.**
+
+> 💡 IAT significa Intake Air Temperature. Ayuda a estimar la densidad del aire y a ajustar la dosificación y otras estrategias.
+
+**671. Un CKP detecta una rueda con 36 dientes equiespaciados, sin dientes faltantes, que gira a 1000 RPM. Si genera un pulso por diente, ¿cuál es la frecuencia de pulsos?**
+a) 600 Hz
+b) 360 Hz
+c) 60 Hz
+d) 1000 Hz
+
+**Respuesta: a) 600 Hz**
+
+> 💡 1000 RPM / 60 = 16,67 vueltas/s. Multiplicado por 36 dientes por vuelta da 600 pulsos/s.
+
+**672. En un motor con inyección secuencial, el CKP funciona correctamente pero se pierde la señal CMP. ¿Qué afirmación es válida en términos generales?**
+a) El motor necesariamente pierde toda señal de RPM.
+b) La ECU puede perder la identificación directa de fase y aplicar una estrategia alternativa, según el diseño.
+c) La ECU siempre puede identificar la fase exacta únicamente contando dientes del CKP.
+d) El motor necesariamente aumenta la presión de combustible.
+
+**Respuesta: b) La ECU puede perder la identificación directa de fase y aplicar una estrategia alternativa, según el diseño.**
+
+> 💡 El CKP aporta régimen y posición angular; el CMP identifica fase. Algunas ECU permiten arranque o funcionamiento degradado, pero depende de la estrategia.
+
+**673. Un sensor entrega una señal de 2,0 V respecto de su propia masa. Debido a una falla, esa masa está 0,5 V por encima de la masa de referencia de la entrada de la ECU. ¿Qué tensión recibe la ECU respecto de su referencia?**
+a) 1,5 V
+b) 2,0 V
+c) 2,5 V
+d) 0,5 V
+
+**Respuesta: c) 2,5 V**
+
+> 💡 La ECU mide la suma del potencial de la masa desplazada y la salida relativa a esa masa: 0,5 + 2,0 = 2,5 V.
+
+**674. En un analizador de gases colocado antes del catalizador, ¿qué tendencia del CO se asocia típicamente con una mezcla excesivamente rica, sin otras fallas?**
+a) Disminuye siempre hasta cero.
+b) Permanece constante.
+c) Se convierte directamente en NOx.
+d) Aumenta por combustión incompleta debido a la falta relativa de oxígeno.
+
+**Respuesta: d) Aumenta por combustión incompleta debido a la falta relativa de oxígeno.**
+
+> 💡 Con mezcla rica hay menos oxígeno disponible para oxidar completamente el carbono a CO₂, favoreciendo la formación de CO.
+
+**675. ¿Por qué una falla de encendido severa y persistente puede dañar el catalizador?**
+a) Porque el combustible sin quemar puede oxidarse dentro del catalizador y sobrecalentarlo.
+b) Porque disminuye la tensión nominal de la batería.
+c) Porque incrementa el grado térmico de las bujías.
+d) Porque bloquea el relé principal de forma directa.
+
+**Respuesta: a) Porque el combustible sin quemar puede oxidarse dentro del catalizador y sobrecalentarlo.**
+
+> 💡 El combustible y oxígeno que llegan al catalizador pueden reaccionar allí y elevar excesivamente su temperatura.
+
+**676. ¿Qué contiene normalmente un registro freeze frame asociado a un código de falla OBD-II?**
+a) La totalidad de las señales del osciloscopio de cada sensor.
+b) La identificación exacta de la pieza que debe cambiarse.
+c) Una captura de parámetros de funcionamiento del motor cuando se registró la falla.
+d) El historial completo de reparaciones del vehículo.
+
+**Respuesta: c) Una captura de parámetros de funcionamiento del motor cuando se registró la falla.**
+
+> 💡 El freeze frame conserva parámetros como RPM, carga y temperatura disponibles en el momento de registro de la falla, útiles para reproducir las condiciones.
+
+**677. Con una bomba funcionando, la batería mide 13,8 V y el terminal positivo de la bomba mide 11,0 V respecto del mismo borne negativo. ¿Qué caída existe en el circuito positivo?**
+a) 1,8 V
+b) 2,8 V
+c) 11,0 V
+d) 13,8 V
+
+**Respuesta: b) 2,8 V**
+
+> 💡 La diferencia entre ambos puntos del circuito positivo es 13,8 − 11,0 = 2,8 V, una caída considerable que debe investigarse bajo carga.
+
+**678. En un relé inversor automotor de cinco terminales con contacto 87a, ¿qué terminal está conectado al 30 mientras la bobina permanece desenergizada?**
+a) 85
+b) 86
+c) 87
+d) 87a
+
+**Respuesta: d) 87a**
+
+> 💡 El 87a es el contacto normalmente cerrado; el 87 es el normalmente abierto.
+
+**679. ¿Cuál es la función principal de un fusible en el circuito de alimentación de la ECU?**
+a) Proteger el circuito y el cableado frente a sobrecorrientes.
+b) Mantener exactamente 12 V en todo momento.
+c) Eliminar los transitorios inductivos de cada actuador.
+d) Limitar la corriente a un valor fijo durante el funcionamiento normal.
+
+**Respuesta: a) Proteger el circuito y el cableado frente a sobrecorrientes.**
+
+> 💡 El fusible interrumpe el circuito cuando la sobrecorriente persiste según su característica tiempo-corriente y ayuda a evitar daños térmicos.
+
+**680. Un conector de bomba desconectado mide 12 V con un multímetro. Al conectar la bomba, la tensión cae a 4 V. ¿Qué medición sería especialmente útil para determinar dónde se pierde tensión?**
+a) Resistencia del sensor lambda con el motor caliente.
+b) Frecuencia del CKP con el motor detenido.
+c) Caídas de tensión en alimentación positiva y masa con la bomba conectada y activada.
+d) Resistencia del secundario de la bobina de encendido.
+
+**Respuesta: c) Caídas de tensión en alimentación positiva y masa con la bomba conectada y activada.**
+
+> 💡 Un multímetro de alta impedancia puede mostrar tensión normal sin carga aunque exista resistencia en el circuito. Las mediciones bajo carga permiten localizar la caída.
+
+**681. Un motor COP registra P0303. Intercambiás la bobina del cilindro 3 con la del 1, borrás los códigos y reproducís la falla. Ahora registra P0301. ¿Cuál es la hipótesis mejor respaldada?**
+a) La compresión del cilindro 3 es baja.
+b) La bobina trasladada al cilindro 1 es sospechosa de provocar la falla.
+c) La presión general de combustible es insuficiente.
+d) El sensor MAP está fuera de calibración.
+
+**Respuesta: b) La bobina trasladada al cilindro 1 es sospechosa de provocar la falla.**
+
+> 💡 La falla siguió al componente intercambiado. Esto aporta evidencia fuerte contra esa bobina o su conjunto, aunque conviene confirmar el diagnóstico y las conexiones.
+
+## Bloque 54 — Repaso 2º parcial · Simulacro 5: Siglas, sensores y mezcla (682–701)
+
+**682. ¿Qué significa STFT?**
+a) Spark Timing Fuel Trim
+b) Short Term Fuel Trim
+c) Secondary Throttle Flow Test
+d) Sensor Temperature Fuel Table
+
+**Respuesta: b) Short Term Fuel Trim**
+
+> 💡 Short Term Fuel Trim: corrección de combustible a corto plazo. Representa el ajuste inmediato que realiza la ECU.
+
+**683. ¿Qué significa LTFT?**
+a) Long Term Fuel Trim
+b) Low Tension Fuel Test
+c) Lambda Temperature Feedback Track
+d) Linear Throttle Flow Test
+
+**Respuesta: a) Long Term Fuel Trim**
+
+> 💡 Long Term Fuel Trim: corrección de combustible a largo plazo. Es una adaptación aprendida por la ECU.
+
+**684. Si el escáner muestra STFT = +18 %, ¿qué está haciendo la ECU?**
+a) Quitando combustible porque detecta mezcla rica.
+b) Adelantando el encendido.
+c) Reduciendo la presión de la rampa.
+d) Agregando combustible porque detecta una tendencia pobre.
+
+**Respuesta: d) Agregando combustible porque detecta una tendencia pobre.**
+
+> 💡 STFT positivo significa que la ECU agrega combustible respecto de la dosificación base.
+
+**685. Si el escáner muestra LTFT = −12 % de manera sostenida, ¿qué indica?**
+a) Que la ECU aprendió a corregir una tendencia pobre.
+b) Que el CKP está fuera de fase.
+c) Que la ECU aprendió a corregir una tendencia rica.
+d) Que el ECT está necesariamente en circuito abierto.
+
+**Respuesta: c) Que la ECU aprendió a corregir una tendencia rica.**
+
+> 💡 LTFT negativo significa que la ECU aprendió a retirar combustible para compensar una tendencia rica.
+
+**686. ¿Qué significa AFR?**
+a) Air Fuel Ratio
+b) Automatic Fuel Regulation
+c) Air Flow Regulator
+d) Advanced Fuel Response
+
+**Respuesta: a) Air Fuel Ratio**
+
+> 💡 Air Fuel Ratio: relación entre la masa de aire y la masa de combustible.
+
+**687. ¿Cuál es aproximadamente la relación aire-combustible estequiométrica de la nafta convencional sin etanol?**
+a) 10,5:1
+b) 12:1
+c) 14,7:1
+d) 18:1
+
+**Respuesta: c) 14,7:1**
+
+> 💡 La relación es aproximadamente 14,7 gramos de aire por cada gramo de combustible. En esta condición lambda = 1.
+
+**688. ¿Qué significa CKP?**
+a) Camshaft Knock Parameter
+b) Crankshaft Position
+c) Control Key Pulse
+d) Current Key Position
+
+**Respuesta: b) Crankshaft Position**
+
+> 💡 Crankshaft Position: sensor de posición del cigüeñal. Permite conocer la posición angular y el régimen del motor.
+
+**689. ¿Qué significa CMP?**
+a) Combustion Mixture Pressure
+b) Coil Magnetic Pulse
+c) Cylinder Management Processor
+d) Camshaft Position
+
+**Respuesta: d) Camshaft Position**
+
+> 💡 Camshaft Position: sensor de posición del árbol de levas. Permite identificar la fase del ciclo de cuatro tiempos.
+
+**690. ¿Qué significa TPS?**
+a) Throttle Position Sensor
+b) Temperature Pressure Sensor
+c) Transmission Pulse Switch
+d) Timing Power System
+
+**Respuesta: a) Throttle Position Sensor**
+
+> 💡 Throttle Position Sensor: sensor de posición de la mariposa de admisión.
+
+**691. ¿Qué significa MAP?**
+a) Manual Air Pulse
+b) Main Actuator Position
+c) Manifold Absolute Pressure
+d) Measured Air Power
+
+**Respuesta: c) Manifold Absolute Pressure**
+
+> 💡 Manifold Absolute Pressure: presión absoluta del múltiple de admisión. No debe confundirse con la presión relativa o depresión.
+
+**692. ¿Qué significa MAF?**
+a) Mechanical Air Feedback
+b) Mass Air Flow
+c) Motor Air Function
+d) Main Actuator Frequency
+
+**Respuesta: b) Mass Air Flow**
+
+> 💡 Mass Air Flow: caudal másico de aire admitido por el motor. Habitualmente se expresa en g/s.
+
+**693. ¿Qué significa IAT?**
+a) Injector Activation Time
+b) Idle Air Transfer
+c) Internal Air Test
+d) Intake Air Temperature
+
+**Respuesta: d) Intake Air Temperature**
+
+> 💡 Intake Air Temperature: temperatura del aire de admisión. Permite estimar su densidad.
+
+**694. ¿Qué significa ECT?**
+a) Engine Coolant Temperature
+b) Electronic Control Timing
+c) Exhaust Catalyst Temperature
+d) Engine Coil Trigger
+
+**Respuesta: a) Engine Coolant Temperature**
+
+> 💡 Engine Coolant Temperature: temperatura del líquido refrigerante del motor.
+
+**695. Una sonda lambda de zirconia de banda estrecha, caliente y funcionando correctamente, entrega 100 mV. ¿Qué condición indica normalmente?**
+a) Mezcla rica.
+b) Mezcla estequiométrica.
+c) Mezcla pobre.
+d) Mezcla con lambda = 0,1.
+
+**Respuesta: c) Mezcla pobre.**
+
+> 💡 100 mV = 0,1 V: indica una condición pobre. La tensión eléctrica de la sonda y el factor lambda son magnitudes diferentes.
+
+**696. Si la sonda lambda anterior al catalizador, de banda estrecha, oscila entre 100 mV y 900 mV con el motor caliente en lazo cerrado, ¿qué suele indicar?**
+a) Sonda en cortocircuito a masa.
+b) Funcionamiento normal del control de mezcla.
+c) Falla total del catalizador.
+d) Inyector completamente obstruido.
+
+**Respuesta: b) Funcionamiento normal del control de mezcla.**
+
+> 💡 La ECU corrige continuamente la dosificación alrededor de lambda = 1. La sonda oscila entre indicaciones de mezcla rica y pobre, cruzando aproximadamente los 450 mV.
+
+**697. ¿Qué significa OBD?**
+a) Output Battery Distribution
+b) Open Bus Drive
+c) Operational Brake Detection
+d) On-Board Diagnostics
+
+**Respuesta: d) On-Board Diagnostics**
+
+> 💡 On-Board Diagnostics: sistema de diagnóstico a bordo. Permite consultar códigos de falla, parámetros y monitores mediante un escáner.
+
+**698. ¿Qué significa PWM?**
+a) Pulse Width Modulation
+b) Power Wave Measurement
+c) Primary Winding Monitor
+d) Pulse Wire Mapping
+
+**Respuesta: a) Pulse Width Modulation**
+
+> 💡 Pulse Width Modulation: modulación por ancho de pulso. Permite controlar el tiempo relativo de activación de un actuador.
+
+**699. En una electroválvula comandada por PWM activo en alto, manteniendo constante la frecuencia, ¿qué aumenta al incrementar el duty cycle?**
+a) La resistencia del bobinado.
+b) La cantidad de espiras.
+c) El tiempo de activación por período.
+d) La tensión de batería.
+
+**Respuesta: c) El tiempo de activación por período.**
+
+> 💡 El ciclo de trabajo es la relación entre el tiempo activo y el período total, expresada en porcentaje.
+
+**700. ¿Qué significa COP en encendido electrónico?**
+a) Controlled Output Pulse
+b) Coil On Plug
+c) Current Output Processor
+d) Crank Output Phase
+
+**Respuesta: b) Coil On Plug**
+
+> 💡 Coil On Plug: bobina montada directamente sobre la bujía.
+
+**701. En un motor caliente en lazo cerrado, una entrada de aire no medido provoca una tendencia pobre. ¿Qué respuesta se espera inicialmente de la ECU?**
+a) STFT negativo.
+b) LTFT muy negativo de inmediato.
+c) Tensión alta permanente en una sonda angosta.
+d) STFT positivo.
+
+**Respuesta: d) STFT positivo.**
+
+> 💡 La ECU agrega combustible para compensar la entrada de aire no medido. Mezcla pobre: lambda mayor que 1, tensión baja en la sonda angosta y corrección positiva.
+
+## Bloque 55 — Repaso 2º parcial · Simulacro 6: Electricidad, inyección y encendido electrónico (702–731)
+
+**702. Una sonda lambda angosta, caliente y funcionando correctamente, indica 850 mV de forma sostenida. ¿Qué corrección inmediata debería intentar la ECU en lazo cerrado?**
+a) STFT positivo.
+b) STFT negativo.
+c) Aumento del avance de encendido.
+d) Aumento de presión de combustible.
+
+**Respuesta: b) STFT negativo.**
+
+> 💡 850 mV indica una tendencia rica. La ECU intenta retirar combustible: STFT negativo.
+
+**703. ¿Qué significa DTC?**
+a) Digital Timing Control
+b) Direct Throttle Command
+c) Diagnostic Trouble Code
+d) Dynamic Temperature Compensation
+
+**Respuesta: c) Diagnostic Trouble Code**
+
+> 💡 Diagnostic Trouble Code: código de falla registrado por una unidad de control.
+
+**704. En un relé inversor convencional de cinco patas, ¿entre qué terminales debe existir continuidad con la bobina desenergizada, considerando únicamente los contactos de potencia?**
+a) 30 y 87a
+b) 30 y 87
+c) 85 y 87
+d) 86 y 30
+
+**Respuesta: a) 30 y 87a**
+
+> 💡 El 87a es el contacto normalmente cerrado. El 30 es el común y el 87 es el normalmente abierto.
+
+**705. ¿Qué característica constructiva permite que el secundario de una bobina de encendido genere una tensión mucho mayor que la inducida en el primario?**
+a) Su alambre es más grueso.
+b) Tiene menor resistencia eléctrica.
+c) Recibe directamente 12 V.
+d) Tiene una cantidad de espiras considerablemente mayor.
+
+**Respuesta: d) Tiene una cantidad de espiras considerablemente mayor.**
+
+> 💡 La tensión inducida depende del número de espiras y de la variación del flujo magnético.
+
+**706. Para una nafta con AFR estequiométrico de 14,7:1, el motor funciona con una relación aire-combustible de 16,2:1. ¿Qué condición existe?**
+a) Lambda aproximadamente 0,91: mezcla rica.
+b) Lambda aproximadamente 1,10: mezcla pobre.
+c) Lambda aproximadamente 1,10: mezcla rica.
+d) Lambda igual a 1: mezcla estequiométrica.
+
+**Respuesta: b) Lambda aproximadamente 1,10: mezcla pobre.**
+
+> 💡 Lambda = AFR real / AFR estequiométrico = 16,2 / 14,7 ≈ 1,10. Hay exceso relativo de aire.
+
+**707. ¿Qué significa ECU?**
+a) Electronic Control Unit
+b) Electric Current Utility
+c) Engine Combustion Update
+d) Exhaust Control Universal
+
+**Respuesta: a) Electronic Control Unit**
+
+> 💡 Electronic Control Unit: unidad de control electrónica. En este contexto administra el funcionamiento del motor.
+
+**708. Una rueda fónica de 48 dientes, sin dientes faltantes, gira a 1500 RPM. El sensor genera un pulso por diente. ¿Cuál es la frecuencia?**
+a) 480 Hz
+b) 720 Hz
+c) 1200 Hz
+d) 2400 Hz
+
+**Respuesta: c) 1200 Hz**
+
+> 💡 1500 / 60 = 25 vueltas por segundo. 25 × 48 = 1200 Hz.
+
+**709. En un relé con diodo de protección interno conectado en paralelo con la bobina, ¿qué precaución debe tomarse al alimentarlo?**
+a) Conectar siempre los terminales 30 y 87 entre sí.
+b) Alimentar únicamente el terminal 87a.
+c) Utilizar exclusivamente tensión alterna.
+d) Respetar la polaridad indicada para los terminales 85 y 86.
+
+**Respuesta: d) Respetar la polaridad indicada para los terminales 85 y 86.**
+
+> 💡 El diodo tiene polaridad. Si se invierte la alimentación respecto de la indicada, puede conducir directamente y provocar una sobrecorriente.
+
+**710. Un inyector tiene alimentación positiva y comando eléctrico correctos, pero está parcialmente obstruido. ¿Qué consecuencia puede producir?**
+a) Menor aporte de combustible al cilindro correspondiente.
+b) Mayor caudal de combustible necesariamente.
+c) Desaparición de la señal CKP.
+d) Aumento del dwell de todas las bobinas necesariamente.
+
+**Respuesta: a) Menor aporte de combustible al cilindro correspondiente.**
+
+> 💡 Una obstrucción hidráulica reduce el combustible entregado, aunque el comando eléctrico sea correcto.
+
+**711. ¿Qué significa DIS en el contexto del encendido automotor?**
+a) Direct Injection Sensor
+b) Distributorless Ignition System
+c) Digital Injector Signal
+d) Dual Intake System
+
+**Respuesta: b) Distributorless Ignition System**
+
+> 💡 Distributorless Ignition System: sistema de encendido sin distribuidor. Una implementación frecuente utiliza bobinas de chispa perdida.
+
+**712. Un motor de cuatro tiempos gira a 4000 RPM y tiene bobinas COP que producen una chispa por ciclo. ¿Cuánto tiempo transcurre entre dos chispas consecutivas de la misma bobina?**
+a) 15 ms
+b) 20 ms
+c) 30 ms
+d) 60 ms
+
+**Respuesta: c) 30 ms**
+
+> 💡 4000 RPM equivalen a 66,67 vueltas/s. Una vuelta dura 15 ms; un ciclo completo requiere dos vueltas, por lo que dura 30 ms.
+
+**713. ¿A cuántos voltios equivalen 450 mV?**
+a) 4,5 V
+b) 0,045 V
+c) 0,0045 V
+d) 0,45 V
+
+**Respuesta: d) 0,45 V**
+
+> 💡 Para convertir milivoltios a voltios se divide por 1000. 450 mV = 0,45 V.
+
+**714. ¿Qué significa NTC?**
+a) Negative Temperature Coefficient
+b) Nominal Timing Control
+c) Neutral Temperature Circuit
+d) Nonlinear Throttle Command
+
+**Respuesta: a) Negative Temperature Coefficient**
+
+> 💡 Negative Temperature Coefficient: coeficiente de temperatura negativo. Su resistencia disminuye cuando aumenta la temperatura.
+
+**715. Una bobina produce chispas correctamente en ralentí, pero presenta fugas de alta tensión bajo aceleración. ¿Por qué puede manifestarse especialmente bajo carga?**
+a) Porque la presión de combustible elimina la chispa.
+b) Porque la tensión necesaria para producir la chispa aumenta con la presión del cilindro.
+c) Porque el secundario pierde físicamente espiras al acelerar.
+d) Porque la batería deja de alimentar la ECU.
+
+**Respuesta: b) Porque la tensión necesaria para producir la chispa aumenta con la presión del cilindro.**
+
+> 💡 Bajo carga aumenta habitualmente la presión del cilindro y la exigencia de tensión de ruptura. Un aislamiento deteriorado puede fallar en esas condiciones.
+
+**716. Un motor caliente presenta STFT de +2 % y LTFT de −20 %. ¿Qué indica principalmente el LTFT?**
+a) Que la ECU agrega aproximadamente un 20 % de combustible como adaptación.
+b) Que el motor no tiene ninguna desviación porque el STFT está cerca de cero.
+c) Que la ECU aprendió a reducir el aporte de combustible respecto de su cálculo base.
+d) Que la sonda lambda entrega exactamente −20 mV.
+
+**Respuesta: c) Que la ECU aprendió a reducir el aporte de combustible respecto de su cálculo base.**
+
+> 💡 LTFT negativo representa una adaptación aprendida que reduce combustible. El STFT cercano a cero puede indicar que esa adaptación ya compensa gran parte de la desviación.
+
+**717. ¿Qué significa EVAP?**
+a) Electronic Valve Advance Position
+b) Exhaust Variable Air Pressure
+c) Engine Voltage Adjustment Program
+d) Evaporative Emission Control System
+
+**Respuesta: d) Evaporative Emission Control System**
+
+> 💡 EVAP identifica el sistema de control de emisiones evaporativas, encargado de recuperar los vapores del combustible.
+
+**718. La presión atmosférica es de 100 kPa y el sensor MAP indica 40 kPa absolutos. ¿Cuál es la magnitud de la depresión respecto de la atmósfera?**
+a) 60 kPa
+b) 40 kPa
+c) 140 kPa
+d) 100 kPa
+
+**Respuesta: a) 60 kPa**
+
+> 💡 Depresión = presión atmosférica − presión absoluta del múltiple = 100 − 40 = 60 kPa.
+
+**719. ¿Qué puede suceder si se instala una bujía de grado térmico demasiado caliente para las condiciones de funcionamiento del motor?**
+a) Disminuye siempre la temperatura del extremo del aislador.
+b) Puede sobrecalentarse y favorecer el preencendido.
+c) Se reduce automáticamente el avance de encendido.
+d) Se elimina la necesidad de resistencia antiparasitaria.
+
+**Respuesta: b) Puede sobrecalentarse y favorecer el preencendido.**
+
+> 💡 Una bujía demasiado caliente puede no disipar suficiente calor y convertirse en un punto caliente que favorezca el preencendido.
+
+**720. Un sensor entrega 3 V respecto de su masa local. Esa masa está 0,4 V por debajo de la referencia de masa de la ECU. ¿Qué tensión mide la ECU?**
+a) 3,4 V
+b) 3 V
+c) 2,6 V
+d) 0,4 V
+
+**Respuesta: c) 2,6 V**
+
+> 💡 La señal respecto de la ECU es 3 + (−0,4) = 2,6 V. Las diferencias de potencial deben sumarse algebraicamente.
+
+**721. ¿Qué significa GDI?**
+a) General Digital Ignition
+b) Gas Distribution Interface
+c) Ground Driver Input
+d) Gasoline Direct Injection
+
+**Respuesta: d) Gasoline Direct Injection**
+
+> 💡 Gasoline Direct Injection: inyección directa de nafta dentro de la cámara de combustión.
+
+**722. Un analizador de gases detecta una concentración elevada de hidrocarburos sin quemar y un exceso de oxígeno respecto del funcionamiento normal. ¿Qué falla es compatible con ambas condiciones?**
+a) Una falla de combustión en uno de los cilindros.
+b) Una combustión completa y eficiente.
+c) Un aumento exclusivo de la presión atmosférica.
+d) Una reducción del caudal de gases sin cambios en la combustión.
+
+**Respuesta: a) Una falla de combustión en uno de los cilindros.**
+
+> 💡 Un misfire permite que lleguen al escape combustible sin quemar y oxígeno que no fue consumido durante la combustión.
+
+**723. Un relé de 12 V tiene una resistencia de bobina de 80 Ω. ¿Qué corriente consume aproximadamente su bobina en régimen permanente?**
+a) 1,5 A
+b) 150 mA
+c) 15 mA
+d) 960 mA
+
+**Respuesta: b) 150 mA**
+
+> 💡 I = V/R = 12/80 = 0,15 A = 150 mA.
+
+**724. ¿Qué significa el código genérico OBD-II P0171?**
+a) Falla de encendido en el cilindro 1.
+b) Sensor de cigüeñal sin señal.
+c) Sistema demasiado pobre, banco 1.
+d) Sistema demasiado rico, banco 1.
+
+**Respuesta: c) Sistema demasiado pobre, banco 1.**
+
+> 💡 P0171 indica que el sistema detectó una condición demasiado pobre en el banco 1. No identifica por sí solo la causa.
+
+**725. Si se mantiene constante la presión diferencial y el comportamiento hidráulico de un inyector, ¿qué variable controla principalmente la ECU para modificar la cantidad de combustible entregada por activación?**
+a) La cantidad de espiras del inyector.
+b) La resistencia física de su bobinado.
+c) La presión atmosférica exterior.
+d) La duración del pulso de comando.
+
+**Respuesta: d) La duración del pulso de comando.**
+
+> 💡 Al modificar el ancho del pulso, la ECU modifica el tiempo de apertura efectivo y, por lo tanto, la cantidad de combustible entregada.
+
+**726. ¿Qué significa EGR?**
+a) Exhaust Gas Recirculation
+b) Electronic Ground Regulation
+c) Engine Gas Response
+d) External Gear Ratio
+
+**Respuesta: a) Exhaust Gas Recirculation**
+
+> 💡 Exhaust Gas Recirculation: recirculación de gases de escape. Permite reducir la formación de NOx en determinadas condiciones de funcionamiento.
+
+**727. Con el motor en funcionamiento, la referencia de un sensor que debería ser de 5 V mide 4,98 V. ¿Qué conclusión es razonable?**
+a) La referencia presenta necesariamente una falla grave.
+b) La referencia tiene un valor próximo al nominal, aunque esto no demuestra que el sensor funcione correctamente.
+c) El sensor está necesariamente en cortocircuito.
+d) La ECU debe reemplazarse inmediatamente.
+
+**Respuesta: b) La referencia tiene un valor próximo al nominal, aunque esto no demuestra que el sensor funcione correctamente.**
+
+> 💡 Una referencia de 4,98 V está próxima a 5 V. Todavía deben verificarse masa, señal y comportamiento dinámico del sensor.
+
+**728. Una electroválvula recibe una señal PWM de 50 Hz con un duty cycle del 25 %. ¿Cuánto tiempo permanece activada en cada período?**
+a) 2,5 ms
+b) 10 ms
+c) 5 ms
+d) 25 ms
+
+**Respuesta: c) 5 ms**
+
+> 💡 El período es 1/50 s = 20 ms. El tiempo activo es 20 × 0,25 = 5 ms.
+
+**729. ¿Cuál es la diferencia entre preencendido y detonación?**
+a) Son exactamente el mismo fenómeno.
+b) La detonación siempre ocurre antes de la chispa y el preencendido después.
+c) Ambos son provocados exclusivamente por una falla del sensor CKP.
+d) El preencendido inicia la combustión antes de la chispa; la detonación implica autoignición anormal de gases aún no quemados durante la combustión.
+
+**Respuesta: d) El preencendido inicia la combustión antes de la chispa; la detonación implica autoignición anormal de gases aún no quemados durante la combustión.**
+
+> 💡 El preencendido suele originarse en un punto caliente. La detonación genera ondas de presión por autoignición anormal de la mezcla todavía no quemada.
+
+**730. Durante una prueba de balance, cuatro inyectores reciben pulsos idénticos partiendo de la misma presión inicial. Las caídas son 0,5; 0,5; 0,2 y 0,5 bar. ¿Cuál investigarías primero por posible restricción?**
+a) Inyector 3.
+b) Inyector 1.
+c) Inyector 2.
+d) Inyector 4.
+
+**Respuesta: a) Inyector 3.**
+
+> 💡 El inyector 3 genera una caída significativamente menor, compatible con un menor volumen de combustible descargado durante la prueba.
+
+**731. Un motor caliente funciona en lazo cerrado. Su sonda lambda angosta indica repetidamente valores bajos y el STFT es +28 %. ¿Qué falla es compatible con ambas observaciones?**
+a) Un inyector que entrega demasiado combustible.
+b) Una fuga de vacío que introduce aire no medido.
+c) Un regulador que aumenta excesivamente la presión de combustible.
+d) Una válvula EVAP que introduce abundantes vapores y enriquece la mezcla.
+
+**Respuesta: b) Una fuga de vacío que introduce aire no medido.**
+
+> 💡 La tensión baja indica oxígeno residual elevado y el STFT positivo muestra que la ECU intenta enriquecer. Una entrada de aire no medido es una causa compatible, aunque debe confirmarse.
+
+## Bloque 56 — Repaso 2º parcial · Simulacro 7: Electricidad, encendido y diagnóstico (732–761)
+
+**732. Un motor de cuatro tiempos gira a 6000 RPM. Cada bobina COP produce una chispa por ciclo. ¿Cuánto tiempo transcurre entre dos chispas de la misma bobina?**
+a) 10 ms
+b) 40 ms
+c) 20 ms
+d) 60 ms
+
+**Respuesta: c) 20 ms**
+
+> 💡 6000 RPM son 100 vueltas por segundo. Cada vuelta dura 10 ms. Dos vueltas completan un ciclo: 20 ms.
+
+**733. Un sensor entrega 1,8 V respecto de su masa local. Esta masa se encuentra a +0,3 V respecto de la masa de referencia de la ECU. ¿Qué tensión interpreta la ECU?**
+a) 2,1 V
+b) 1,5 V
+c) 1,8 V
+d) 0,3 V
+
+**Respuesta: a) 2,1 V**
+
+> 💡 La tensión medida por la ECU es 1,8 + 0,3 = 2,1 V. Hay que sumar algebraicamente los potenciales.
+
+**734. Una bobina de relé tiene una resistencia de 120 Ω y recibe 12 V. ¿Cuál es su corriente en régimen permanente?**
+a) 10 mA
+b) 1000 mA
+c) 120 mA
+d) 100 mA
+
+**Respuesta: d) 100 mA**
+
+> 💡 I = V/R = 12/120 = 0,1 A = 100 mA.
+
+**735. Un inyector pierde combustible incluso cuando está cerrado. Si esto genera una tendencia rica detectada por la ECU en lazo cerrado, ¿qué corrección inmediata esperarías?**
+a) STFT positivo.
+b) STFT negativo.
+c) STFT necesariamente igual a cero.
+d) LTFT positivo instantáneo.
+
+**Respuesta: b) STFT negativo.**
+
+> 💡 La ECU intenta retirar combustible frente a una tendencia rica. Por eso el STFT será negativo.
+
+**736. Si una ECU detecta que disminuyó la tensión de batería durante el arranque, ¿qué ajuste puede realizar para alcanzar la corriente objetivo del primario de la bobina?**
+a) Acortar siempre el dwell.
+b) Reducir la cantidad de espiras.
+c) Aumentar el tiempo de dwell.
+d) Desactivar el secundario.
+
+**Respuesta: c) Aumentar el tiempo de dwell.**
+
+> 💡 Con menor tensión, la corriente primaria crece más lentamente. La ECU puede prolongar el dwell dentro de los límites permitidos.
+
+**737. ¿Qué significa PTC y cómo se comporta su resistencia al aumentar la temperatura?**
+a) Positive Temperature Coefficient: aumenta.
+b) Primary Timing Control: disminuye.
+c) Positive Temperature Coefficient: disminuye.
+d) Power Transistor Circuit: permanece constante.
+
+**Respuesta: a) Positive Temperature Coefficient: aumenta.**
+
+> 💡 PTC significa coeficiente de temperatura positivo. Su resistencia aumenta con la temperatura, al contrario de un NTC.
+
+**738. En un inyector electromagnético convencional con comando por negativo, ¿por qué puede aparecer un pico de tensión al finalizar el pulso de comando?**
+a) Por un aumento instantáneo de la presión atmosférica.
+b) Por la apertura mecánica del relé principal.
+c) Por la tensión generada por el sensor MAP.
+d) Por la autoinducción al interrumpirse la corriente de su bobinado.
+
+**Respuesta: d) Por la autoinducción al interrumpirse la corriente de su bobinado.**
+
+> 💡 El campo magnético colapsa cuando se interrumpe la corriente. La inductancia genera un transitorio de tensión cuya amplitud depende del circuito de protección.
+
+**739. ¿Qué caracteriza a un sistema de inyección multipunto por bancos o grupos?**
+a) Todos los inyectores pulverizan continuamente.
+b) Los inyectores se activan en grupos, sin control secuencial completamente individual.
+c) Existe un único inyector central.
+d) Cada cilindro requiere su propia bomba de combustible.
+
+**Respuesta: b) Los inyectores se activan en grupos, sin control secuencial completamente individual.**
+
+> 💡 En la inyección agrupada, varios inyectores comparten el instante de activación. Se diferencia de la inyección secuencial individual.
+
+**740. En un relé inversor convencional, ¿qué terminal pierde continuidad con el 30 cuando se energiza la bobina?**
+a) 85
+b) 87
+c) 87a
+d) 86
+
+**Respuesta: c) 87a**
+
+> 💡 El contacto 87a es normalmente cerrado. Al energizar la bobina, el común 30 deja de estar conectado a 87a y pasa a 87.
+
+**741. En condiciones de ralentí estable, un motor atmosférico tiene una presión de admisión de 35 kPa absolutos. Si la presión ambiental es de 100 kPa, ¿cuál es la presión manométrica en el múltiple?**
+a) −65 kPa
+b) −35 kPa
+c) 65 kPa
+d) 135 kPa
+
+**Respuesta: a) −65 kPa**
+
+> 💡 La presión manométrica es la presión absoluta menos la atmosférica: 35 − 100 = −65 kPa.
+
+**742. ¿Qué significa MIL en el contexto del diagnóstico OBD-II?**
+a) Motor Injection Limiter
+b) Main Ignition Line
+c) Mechanical Inlet Load
+d) Malfunction Indicator Lamp
+
+**Respuesta: d) Malfunction Indicator Lamp**
+
+> 💡 MIL significa Malfunction Indicator Lamp. Es el testigo de falla conocido habitualmente como Check Engine.
+
+**743. En una rueda fónica 60-2, ¿cuántos grados de cigüeñal corresponden a la separación angular nominal entre posiciones consecutivas de dientes?**
+a) 12°
+b) 6°
+c) 10°
+d) 2°
+
+**Respuesta: b) 6°**
+
+> 💡 La rueda tiene 60 posiciones nominales distribuidas en 360°. Cada posición representa 360/60 = 6°. Dos posiciones carecen de dientes físicos.
+
+**744. ¿Qué sucede normalmente con la tensión secundaria de una bobina cuando se inicia el arco eléctrico entre los electrodos de la bujía?**
+a) Aumenta continuamente hasta finalizar la chispa.
+b) Permanece exactamente en el pico inicial.
+c) Desciende desde el pico de ruptura hasta una tensión de mantenimiento del arco.
+d) Cae siempre instantáneamente a cero.
+
+**Respuesta: c) Desciende desde el pico de ruptura hasta una tensión de mantenimiento del arco.**
+
+> 💡 La tensión necesaria para iniciar la chispa es superior a la necesaria para sostener el arco una vez ionizado el espacio entre electrodos.
+
+**745. Un combustible tiene una relación estequiométrica de 14,7:1. Si el motor funciona con lambda = 0,90, ¿cuál es aproximadamente su AFR real?**
+a) 13,23:1
+b) 16,33:1
+c) 14,70:1
+d) 15,60:1
+
+**Respuesta: a) 13,23:1**
+
+> 💡 AFR real = lambda × AFR estequiométrico = 0,90 × 14,7 = 13,23. Es una mezcla rica.
+
+**746. Un inyector debería presentar una resistencia de aproximadamente 14 Ω. Desconectado del circuito y medido correctamente, el multímetro indica OL. ¿Qué indica esto?**
+a) Que su resistencia es exactamente 0 Ω.
+b) Que está funcionando correctamente.
+c) Que su presión de apertura es demasiado alta.
+d) Que presenta un circuito abierto o una resistencia fuera del rango de medición.
+
+**Respuesta: d) Que presenta un circuito abierto o una resistencia fuera del rango de medición.**
+
+> 💡 OL indica fuera de rango. En estas condiciones puede corresponder a una interrupción del bobinado o de una conexión interna.
+
+**747. ¿Por qué una sonda lambda de zirconia convencional incorpora frecuentemente un calefactor eléctrico?**
+a) Para calentar el combustible antes de la inyección.
+b) Para alcanzar y mantener más rápidamente su temperatura de funcionamiento.
+c) Para aumentar la presión de escape.
+d) Para generar directamente la chispa de encendido.
+
+**Respuesta: b) Para alcanzar y mantener más rápidamente su temperatura de funcionamiento.**
+
+> 💡 El elemento de zirconia necesita alcanzar una temperatura elevada para funcionar adecuadamente. El calefactor acelera su entrada en servicio y ayuda a mantenerla.
+
+**748. ¿Qué significa APP en un sistema de acelerador electrónico?**
+a) Absolute Pump Pressure
+b) Automatic Pulse Protection
+c) Accelerator Pedal Position
+d) Air Pressure Processor
+
+**Respuesta: c) Accelerator Pedal Position**
+
+> 💡 APP significa posición del pedal del acelerador. Informa a la ECU la demanda del conductor.
+
+**749. Una electroválvula de resistencia constante de 6 Ω recibe 12 V continuos. Despreciando los transitorios, ¿qué potencia eléctrica consume?**
+a) 24 W
+b) 12 W
+c) 2 W
+d) 72 W
+
+**Respuesta: a) 24 W**
+
+> 💡 La corriente es I = 12/6 = 2 A. La potencia es P = V × I = 12 × 2 = 24 W.
+
+**750. Un motor utiliza MAF. Su sensor mide sistemáticamente menos masa de aire que la que realmente ingresa. Sin considerar otras compensaciones, ¿qué tendencia inicial puede producir?**
+a) Mezcla rica por exceso de combustible calculado.
+b) Mezcla estequiométrica garantizada.
+c) Aumento automático de la presión de la rampa.
+d) Mezcla pobre por insuficiente combustible calculado.
+
+**Respuesta: d) Mezcla pobre por insuficiente combustible calculado.**
+
+> 💡 Si la ECU subestima la masa de aire, puede calcular una cantidad insuficiente de combustible. En lazo cerrado, la corrección tendería a ser positiva.
+
+**751. En un sistema DIS de chispa perdida, la misma bobina dispara una vez por vuelta del cigüeñal. A 3000 RPM, ¿cuál es la frecuencia de disparo de esa bobina?**
+a) 25 Hz
+b) 50 Hz
+c) 100 Hz
+d) 150 Hz
+
+**Respuesta: b) 50 Hz**
+
+> 💡 3000 RPM / 60 = 50 vueltas por segundo. Al producirse un disparo por vuelta, la frecuencia es de 50 Hz. A diferencia de COP con una chispa por ciclo, no se divide nuevamente por dos.
+
+**752. Con la bobina energizada, un relé alimenta una bomba que consume 8 A. Entre los terminales 30 y 87 se mide una caída de tensión de 1,6 V. ¿Qué resistencia efectiva presentan los contactos?**
+a) 12,8 Ω
+b) 5 Ω
+c) 0,2 Ω
+d) 0,02 Ω
+
+**Respuesta: c) 0,2 Ω**
+
+> 💡 R = V/I = 1,6/8 = 0,2 Ω. Es una resistencia considerable para un contacto de potencia cerrado y produciría una disipación de 12,8 W.
+
+**753. ¿Qué significa CAN en las redes de comunicación automotriz?**
+a) Controller Area Network
+b) Current Analog Node
+c) Central Actuator Neutral
+d) Computer Air Navigation
+
+**Respuesta: a) Controller Area Network**
+
+> 💡 Controller Area Network es una red de comunicación utilizada por las distintas unidades electrónicas del vehículo.
+
+**754. En un sistema de inyección indirecta con regulador de presión referenciado al vacío y retorno al tanque, aparece combustible líquido dentro de la manguera de vacío del regulador. ¿Qué sospecharías?**
+a) Un CKP defectuoso.
+b) Un filtro de aire obstruido.
+c) Una bobina con exceso de dwell.
+d) Una membrana perforada en el regulador.
+
+**Respuesta: d) Una membrana perforada en el regulador.**
+
+> 💡 Una membrana dañada puede permitir que el combustible pase al conducto de vacío e ingrese al múltiple, generando una tendencia rica.
+
+**755. Un sensor Hall digital conmuta entre 0 V y 5 V. Al duplicarse las RPM de la rueda que detecta, manteniendo su alimentación y geometría, ¿qué debería ocurrir normalmente?**
+a) Se duplica la amplitud hasta 10 V.
+b) Se duplica la frecuencia de los pulsos y la amplitud permanece aproximadamente igual.
+c) La frecuencia permanece constante.
+d) La señal se transforma en una onda senoidal.
+
+**Respuesta: b) Se duplica la frecuencia de los pulsos y la amplitud permanece aproximadamente igual.**
+
+> 💡 El aumento de RPM incrementa la cantidad de pulsos por segundo. Los niveles eléctricos de la señal digital dependen de su circuito de salida y alimentación.
+
+**756. ¿Qué indica el código genérico P0172?**
+a) Falla de combustión en el cilindro 2.
+b) Sistema demasiado pobre en el banco 2.
+c) Sistema demasiado rico en el banco 1.
+d) Eficiencia insuficiente del catalizador.
+
+**Respuesta: c) Sistema demasiado rico en el banco 1.**
+
+> 💡 P0172 indica una condición demasiado rica en el banco 1. La ECU suele haber alcanzado límites de corrección asociados a esa condición.
+
+**757. ¿Cómo debe conectarse normalmente un amperímetro convencional para medir directamente la corriente de un actuador?**
+a) En serie con el circuito, utilizando la entrada y el rango adecuados.
+b) En paralelo con los bornes de la batería.
+c) En paralelo con el actuador, como un voltímetro.
+d) Entre el positivo de batería y masa sin ninguna carga.
+
+**Respuesta: a) En serie con el circuito, utilizando la entrada y el rango adecuados.**
+
+> 💡 El amperímetro debe formar parte del camino de circulación de corriente. Conectarlo directamente entre positivo y masa puede provocar un cortocircuito.
+
+**758. En un motor con catalizador de tres vías a temperatura de funcionamiento, ¿en qué condición de mezcla se consigue normalmente una conversión simultánea más eficaz de CO, HC y NOx?**
+a) Lambda = 0,75.
+b) Lambda = 1,30.
+c) Lambda = 1,60.
+d) Lambda aproximadamente igual a 1.
+
+**Respuesta: d) Lambda aproximadamente igual a 1.**
+
+> 💡 El catalizador de tres vías funciona eficazmente cerca de la estequiometría, donde puede combinar la oxidación de CO y HC con la reducción de NOx.
+
+**759. Durante el dwell de una bobina, la corriente primaria comienza a aumentar y después la etapa de potencia la mantiene limitada en un valor determinado. ¿Cuál es la finalidad principal de esa limitación?**
+a) Impedir que se forme un campo magnético.
+b) Evitar una corriente excesiva y proteger la bobina y el transistor.
+c) Aumentar indefinidamente la energía almacenada.
+d) Mantener permanentemente la bujía encendida.
+
+**Respuesta: b) Evitar una corriente excesiva y proteger la bobina y el transistor.**
+
+> 💡 La limitación de corriente protege los componentes y controla la energía de carga de la bobina.
+
+**760. Una bujía presenta depósitos secos de carbonilla negra. ¿Cuál de estas condiciones es compatible con ese aspecto?**
+a) Mezcla necesariamente pobre en todas las condiciones.
+b) Exceso de avance como única causa posible.
+c) Mezcla excesivamente rica o funcionamiento a una temperatura insuficiente para autolimpiarse.
+d) Presión atmosférica elevada como causa exclusiva.
+
+**Respuesta: c) Mezcla excesivamente rica o funcionamiento a una temperatura insuficiente para autolimpiarse.**
+
+> 💡 Los depósitos secos de carbonilla pueden asociarse con mezcla rica, temperatura insuficiente de la bujía o combustión deficiente. El aspecto por sí solo no confirma una causa única.
+
+**761. Un motor caliente presenta lambda de banda estrecha alrededor de 850 mV, STFT de −25 %, olor a combustible y presión de rampa superior a la especificada. ¿Cuál es la hipótesis más respaldada?**
+a) Exceso de combustible asociado a un problema de regulación de presión.
+b) Entrada de aire falso por una fuga de vacío.
+c) Falta de caudal por una bomba desgastada.
+d) Filtro de combustible obstruido que reduce la presión.
+
+**Respuesta: a) Exceso de combustible asociado a un problema de regulación de presión.**
+
+> 💡 La presión excesiva puede aumentar el caudal del inyector. La sonda indica riqueza y el STFT negativo confirma que la ECU intenta reducir combustible. Corresponde verificar la regulación de presión.
+
+## Bloque 57 — Repaso 2º parcial · Simulacro 8: Repaso conceptual (762–791)
+
+**762. ¿Qué borne recibe el positivo bajo contacto en una bobina convencional?**
+a) 1
+b) 4
+c) 15
+d) 31
+
+**Respuesta: c) 15**
+
+> 💡 El 15 corresponde a la alimentación positiva bajo contacto.
+
+**763. ¿Qué contacto de un relé inversor está cerrado en reposo?**
+a) 87a
+b) 87
+c) 85
+d) 86
+
+**Respuesta: a) 87a**
+
+> 💡 El 87a está conectado al común 30 cuando la bobina está desenergizada.
+
+**764. ¿Qué función cumple el borne 4 de una bobina convencional?**
+a) Alimentación positiva.
+b) Masa del primario.
+c) Comando del transistor.
+d) Salida de alta tensión.
+
+**Respuesta: d) Salida de alta tensión.**
+
+> 💡 El borne 4 corresponde a la conexión de alta tensión del secundario.
+
+**765. Una vez iniciado el arco eléctrico en la bujía, ¿cómo cambia la tensión secundaria respecto del pico de ruptura?**
+a) Aumenta.
+b) Disminuye.
+c) Permanece exactamente igual.
+d) Se hace necesariamente cero.
+
+**Respuesta: b) Disminuye.**
+
+> 💡 La tensión necesaria para mantener el arco es menor que la necesaria para iniciarlo.
+
+**766. ¿Qué representa el borne 31?**
+a) Masa del vehículo.
+b) Positivo directo de batería.
+c) Positivo bajo contacto.
+d) Comando de arranque.
+
+**Respuesta: a) Masa del vehículo.**
+
+> 💡 El borne 31 corresponde a masa o negativo de batería.
+
+**767. ¿Cuál es la función principal de la rampa de combustible?**
+a) Regular el avance.
+b) Medir la mezcla.
+c) Distribuir combustible a los inyectores.
+d) Controlar el ingreso de aire.
+
+**Respuesta: c) Distribuir combustible a los inyectores.**
+
+> 💡 La rampa suministra combustible a los inyectores a la presión correspondiente al sistema.
+
+**768. ¿Qué código corresponde a un sistema demasiado rico en el banco 1?**
+a) P0301
+b) P0171
+c) P0302
+d) P0172
+
+**Respuesta: d) P0172**
+
+> 💡 P0172 indica sistema demasiado rico en el banco 1. P0302, en cambio, indica falla de combustión en el cilindro 2.
+
+**769. ¿Cuál de los dos bobinados utiliza normalmente alambre de mayor sección?**
+a) El secundario.
+b) El primario.
+c) Ambos tienen igual sección.
+d) Depende de las RPM.
+
+**Respuesta: b) El primario.**
+
+> 💡 El primario utiliza alambre más grueso porque normalmente conduce mayor corriente.
+
+**770. ¿Qué sensor informa directamente la posición de la mariposa?**
+a) TPS
+b) MAP
+c) MAF
+d) CMP
+
+**Respuesta: a) TPS**
+
+> 💡 TPS significa Throttle Position Sensor.
+
+**771. Una sonda lambda convencional de zirconia, caliente y en buen estado, indica 200 mV. ¿Qué condición sugiere?**
+a) Mezcla rica.
+b) Mezcla estequiométrica exacta.
+c) Mezcla pobre.
+d) Lambda igual a 0,2.
+
+**Respuesta: c) Mezcla pobre.**
+
+> 💡 Una tensión de 200 mV indica normalmente una tendencia pobre. La tensión no equivale al valor numérico de lambda.
+
+**772. ¿Qué borne de la bobina convencional se conecta al transistor que conmuta el primario por negativo?**
+a) 4
+b) 15
+c) 30
+d) 1
+
+**Respuesta: d) 1**
+
+> 💡 El borne 1 recibe el comando de conexión y desconexión de masa.
+
+**773. ¿Qué borne DIN corresponde al comando del solenoide de arranque?**
+a) 31
+b) 50
+c) 87a
+d) 15
+
+**Respuesta: b) 50**
+
+> 💡 El borne 50 corresponde al comando de arranque.
+
+**774. ¿Qué representa principalmente un LTFT negativo?**
+a) Una adaptación aprendida para retirar combustible.
+b) Una adaptación para agregar combustible.
+c) Una reducción del dwell.
+d) Una menor tensión de batería.
+
+**Respuesta: a) Una adaptación aprendida para retirar combustible.**
+
+> 💡 La ECU aprendió a reducir combustible para compensar una tendencia rica.
+
+**775. ¿Qué tipo de componente es un inyector electromagnético convencional?**
+a) Un sensor inductivo.
+b) Un potenciómetro.
+c) Una electroválvula.
+d) Un termistor.
+
+**Respuesta: c) Una electroválvula.**
+
+> 💡 El inyector utiliza una bobina electromagnética para accionar la válvula que controla el paso de combustible.
+
+**776. En un CKP inductivo pasivo, ¿qué sucede normalmente con la amplitud al aumentar la velocidad de giro?**
+a) Disminuye.
+b) Permanece siempre en 5 V.
+c) Desaparece.
+d) Aumenta.
+
+**Respuesta: d) Aumenta.**
+
+> 💡 Una variación más rápida del flujo magnético genera mayor tensión inducida.
+
+**777. ¿Cuál es la función del núcleo de hierro de una bobina de encendido?**
+a) Aumentar la resistencia del primario.
+b) Favorecer el flujo magnético entre los devanados.
+c) Limitar mecánicamente el dwell.
+d) Aislar eléctricamente los bornes.
+
+**Respuesta: b) Favorecer el flujo magnético entre los devanados.**
+
+> 💡 El núcleo ferromagnético facilita el flujo magnético y el acoplamiento entre los bobinados.
+
+**778. En un motor en V, ¿cómo se identifica normalmente el banco 1?**
+a) Es el banco que contiene el cilindro 1.
+b) Es siempre el banco izquierdo.
+c) Es siempre el banco derecho.
+d) Es el cilindro que presenta una falla.
+
+**Respuesta: a) Es el banco que contiene el cilindro 1.**
+
+> 💡 El banco 1 es el grupo que contiene el cilindro número 1. Su ubicación depende del fabricante.
+
+**779. ¿Cuál es la función de un diodo conectado en paralelo con la bobina de un relé de corriente continua?**
+a) Aumentar la corriente de potencia.
+b) Cambiar el contacto normalmente abierto.
+c) Limitar el transitorio inductivo al desconectar la bobina.
+d) Invertir la polaridad de la carga.
+
+**Respuesta: c) Limitar el transitorio inductivo al desconectar la bobina.**
+
+> 💡 El diodo proporciona un camino para la corriente inductiva y limita el pico de tensión al apagar la bobina.
+
+**780. ¿Cuál es la característica principal de un termistor NTC?**
+a) Genera pulsos digitales.
+b) Aumenta su resistencia al calentarse.
+c) Mantiene su resistencia constante.
+d) Disminuye su resistencia al calentarse.
+
+**Respuesta: d) Disminuye su resistencia al calentarse.**
+
+> 💡 NTC significa Negative Temperature Coefficient: coeficiente de temperatura negativo.
+
+**781. ¿Dónde está situado el extremo de pulverización de un inyector de inyección directa naftera?**
+a) Antes de la mariposa.
+b) En la cámara de combustión.
+c) En el conducto de escape.
+d) En el cuerpo del regulador de presión.
+
+**Respuesta: b) En la cámara de combustión.**
+
+> 💡 La inyección directa introduce el combustible directamente dentro del cilindro.
+
+**782. Si una ECU atrasa el encendido para controlar la detonación, ¿qué modifica?**
+a) El instante de producción de la chispa.
+b) La relación de espiras.
+c) La resistencia del secundario.
+d) El orden de encendido.
+
+**Respuesta: a) El instante de producción de la chispa.**
+
+> 💡 Atrasar el encendido significa producir la chispa más tarde respecto de la posición angular del cigüeñal.
+
+**783. ¿Qué componente almacena los vapores de combustible procedentes del tanque?**
+a) Catalizador.
+b) Válvula EGR.
+c) Cánister.
+d) Sensor MAF.
+
+**Respuesta: c) Cánister.**
+
+> 💡 El cánister utiliza carbón activado para almacenar temporalmente los vapores del combustible.
+
+**784. ¿Qué significa que una mezcla sea pobre?**
+a) Que tiene exceso relativo de combustible.
+b) Que carece completamente de oxígeno.
+c) Que lambda es necesariamente cero.
+d) Que tiene exceso relativo de aire.
+
+**Respuesta: d) Que tiene exceso relativo de aire.**
+
+> 💡 Una mezcla pobre contiene más aire respecto del combustible que la relación estequiométrica. Lambda es mayor que 1.
+
+**785. ¿Cómo se mide normalmente la resistencia del primario de una bobina convencional, desconectada y desenergizada?**
+a) Entre 4 y 31.
+b) Entre 15 y 1.
+c) Entre 30 y 87.
+d) Entre 85 y 86.
+
+**Respuesta: b) Entre 15 y 1.**
+
+> 💡 Los bornes 15 y 1 corresponden a los extremos del devanado primario convencional.
+
+**786. ¿Qué significa IAC en un sistema de control de ralentí?**
+a) Idle Air Control.
+b) Ignition Advance Circuit.
+c) Injector Activation Control.
+d) Intake Absolute Compression.
+
+**Respuesta: a) Idle Air Control.**
+
+> 💡 Idle Air Control: control del aire de ralentí, frecuentemente mediante una válvula de derivación.
+
+**787. ¿Qué puede provocar un inyector que gotea después de detener el motor?**
+a) Un aumento del avance.
+b) Una pérdida de señal CKP.
+c) Una caída de la presión residual de combustible.
+d) Un aumento de resistencia del TPS.
+
+**Respuesta: c) Una caída de la presión residual de combustible.**
+
+> 💡 La fuga del inyector puede permitir que disminuya la presión residual de la rampa.
+
+**788. ¿Para qué utiliza la ECU dos pistas o señales de posición en una mariposa motorizada?**
+a) Para duplicar la tensión de batería.
+b) Para medir la presión de escape.
+c) Para aumentar directamente su velocidad.
+d) Para comprobar la coherencia de ambas mediciones.
+
+**Respuesta: d) Para comprobar la coherencia de ambas mediciones.**
+
+> 💡 La redundancia permite detectar discrepancias y aplicar estrategias de seguridad.
+
+**789. ¿Qué determina principalmente el grado térmico de una bujía?**
+a) La cantidad de espiras de la bobina.
+b) Su capacidad de disipar calor hacia la tapa de cilindros.
+c) La frecuencia del CKP.
+d) La duración del pulso de inyección.
+
+**Respuesta: b) Su capacidad de disipar calor hacia la tapa de cilindros.**
+
+> 💡 El grado térmico está relacionado con la capacidad de transferir calor, no con la tensión de la chispa.
+
+**790. ¿Qué contaminantes trata principalmente un catalizador de tres vías?**
+a) CO, HC y NOx.
+b) CO₂, O₂ y N₂.
+c) Agua, oxígeno y nitrógeno.
+d) Vapores del tanque exclusivamente.
+
+**Respuesta: a) CO, HC y NOx.**
+
+> 💡 El catalizador de tres vías oxida monóxido de carbono e hidrocarburos y reduce los óxidos de nitrógeno.
+
+**791. Una fuga de admisión introduce aire no medido en un motor con MAF. En lazo cerrado, ¿qué corrección inmediata debería realizar la ECU si detecta mezcla pobre?**
+a) STFT negativo.
+b) Reducir el combustible.
+c) STFT positivo.
+d) Atrasar permanentemente el encendido.
+
+**Respuesta: c) STFT positivo.**
+
+> 💡 Pobre significa que falta combustible respecto del aire presente. La ECU intenta agregarlo mediante STFT positivo.
+
